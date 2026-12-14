@@ -30,6 +30,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Validate browser processor
+        run: node --check procesador.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
