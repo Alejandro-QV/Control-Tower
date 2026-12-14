@@ -21,6 +21,12 @@ body{position:relative;isolation:isolate;margin:0;min-height:100vh;color:var(--t
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(115,166,214,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(115,166,214,.075) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
 body:after{content:"";position:fixed;width:430px;height:430px;right:-180px;top:32%;z-index:-1;pointer-events:none;border:1px solid rgba(74,168,255,.10);border-radius:50%;box-shadow:0 0 0 38px rgba(74,168,255,.025),0 0 0 82px rgba(74,168,255,.018),0 0 90px rgba(39,140,207,.08)}
 button,input{font:inherit}
+.network-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.34}
+.network-lines{stroke-dasharray:5 9;animation:networkFlow 34s linear infinite}
+.network-nodes circle{filter:drop-shadow(0 0 5px rgba(73,168,255,.75))}
+@keyframes networkFlow{to{stroke-dashoffset:-280}}
+@media(max-width:700px){.network-bg{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.network-lines{animation:none}}
 .shell{width:min(1240px,100%);margin:auto;padding:30px 34px 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
@@ -152,6 +158,24 @@ button,input{font:inherit}
 </style>
 </head>
 <body>
+<svg class="network-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <radialGradient id="networkFade"><stop offset="0" stop-color="#56d4df" stop-opacity=".95"/><stop offset="1" stop-color="#49a8ff" stop-opacity=".35"/></radialGradient>
+ </defs>
+ <g class="network-lines" fill="none" stroke="#55bde5" stroke-width="1">
+  <path d="M-40 160 L130 95 L270 185 L420 112 L575 205 L735 125 L890 205 L1040 112 L1200 190 L1480 95"/>
+  <path d="M-30 430 L125 345 L285 455 L440 350 L590 465 L755 365 L915 470 L1070 350 L1230 455 L1470 350"/>
+  <path d="M-25 735 L145 630 L300 750 L460 640 L615 760 L780 650 L940 755 L1100 640 L1260 755 L1470 650"/>
+  <path d="M130 95 L125 345 L145 630 M270 185 L285 455 L300 750 M420 112 L440 350 L460 640 M575 205 L590 465 L615 760 M735 125 L755 365 L780 650 M890 205 L915 470 L940 755 M1040 112 L1070 350 L1100 640 M1200 190 L1230 455 L1260 755"/>
+  <path d="M-40 160 L125 345 L270 185 L440 350 L575 205 L755 365 L890 205 L1070 350 L1200 190 L1470 350" opacity=".55"/>
+  <path d="M-30 430 L145 630 L285 455 L460 640 L590 465 L780 650 L915 470 L1100 640 L1230 455 L1470 650" opacity=".55"/>
+ </g>
+ <g class="network-nodes" fill="url(#networkFade)">
+  <circle cx="130" cy="95" r="4"/><circle cx="270" cy="185" r="5"/><circle cx="420" cy="112" r="3.5"/><circle cx="575" cy="205" r="5"/><circle cx="735" cy="125" r="4"/><circle cx="890" cy="205" r="5"/><circle cx="1040" cy="112" r="3.5"/><circle cx="1200" cy="190" r="5"/>
+  <circle cx="125" cy="345" r="5"/><circle cx="285" cy="455" r="4"/><circle cx="440" cy="350" r="5"/><circle cx="590" cy="465" r="3.5"/><circle cx="755" cy="365" r="5"/><circle cx="915" cy="470" r="4"/><circle cx="1070" cy="350" r="5"/><circle cx="1230" cy="455" r="4"/>
+  <circle cx="145" cy="630" r="4"/><circle cx="300" cy="750" r="5"/><circle cx="460" cy="640" r="3.5"/><circle cx="615" cy="760" r="5"/><circle cx="780" cy="650" r="4"/><circle cx="940" cy="755" r="5"/><circle cx="1100" cy="640" r="3.5"/><circle cx="1260" cy="755" r="5"/>
+ </g>
+</svg>
 <main class="shell">
 <header class="top">
  <div class="brand"><div class="mark">CT</div><div><div class="eyebrow">LOGISTICS AUTOMATION SYSTEM</div><h1>CONTROL TOWER</h1><p>SUPPLY CHAIN OPERATIONS</p></div></div>
