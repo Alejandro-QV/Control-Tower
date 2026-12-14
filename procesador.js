@@ -198,7 +198,7 @@
 
     const fmt=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
     const makeSheet=rows=>XLSX.utils.aoa_to_sheet(rows);
-    const merge=(ws,refs)=>ws["!merges"]=refs.map(ref=>XLSX.utils.decode_range(ref));
+    const merge=(ws,refs)=>ws["!merges"]=[...(ws["!merges"]||[]),...refs.map(ref=>XLSX.utils.decode_range(ref))];
     const paint=(ws,r1,c1,r2,c2,style)=>{
       for(let r=r1-1;r<r2;r++) for(let c=c1-1;c<c2;c++){
         const a=XLSX.utils.encode_cell({r,c});
@@ -289,10 +289,7 @@
     setStyle(wsDash,"A17",{font:{italic:true,color:{rgb:"666666"},sz:9},alignment:{wrapText:true,vertical:"center"}});
     // Anchos pensados para que el dashboard sea legible incluso en visores
     // que no respetan correctamente las celdas combinadas.
-    wsDash["!cols"]=[
-      {wch:42},{wch:14},{wch:15},{wch:15},{wch:14},{wch:14},
-      {wch:14},{wch:58},{wch:14},{wch:14},{wch:14},{wch:14}
-    ];
+    wsDash["!cols"]=Array.from({length:12},(_,i)=>({wch:i===0?24:15}));
     wsDash["!rows"]=[
       {hpt:38},{hpt:24},{hpt:10},{hpt:26},{hpt:30},{hpt:24},{hpt:10},
       {hpt:26},{hpt:30},{hpt:34},{hpt:34},{hpt:34},{hpt:34},{hpt:34},
