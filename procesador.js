@@ -178,7 +178,7 @@
       const reco=await readExcel($("recoFile").files[0]);
       log("Aplicando cruce de pedidos y reglas de clasificación…");
       const out=processTTNN(vl,reco);
-      const stamp=new Date().toISOString().replace(/[-:T]/g,"").slice(0,15);
+      const stamp=new Date().toISOString().replace(/\D/g,"").slice(0,14);
       download(out.wb,"Reporte_Entregas_Clasificado_"+stamp+".xlsx");
       $("ttnnStatus").textContent=out.rows+" filas VL06F · "+out.reco+" pedidos RECO identificados · "+out.valid+" líneas válidas";
       log("TTNN completado. Se generaron 7 hojas.");
