@@ -283,12 +283,21 @@
     }
     for(let r=9;r<=14;r++){
       paint(wsDash,r,8,r,12,{border:borderBottom});
-      setStyle(wsDash,"H"+r,{alignment:{wrapText:true,vertical:"center"}});
+      setStyle(wsDash,"H"+r,{alignment:{wrapText:true,vertical:"center",horizontal:"left"}});
     }
-    setStyle(wsDash,"A16",{font:{italic:true,color:{rgb:"666666"},sz:9}});
-    setStyle(wsDash,"A17",{font:{italic:true,color:{rgb:"666666"},sz:9}});
-    wsDash["!cols"]=Array.from({length:12},(_,i)=>({wch:i===0?24:15}));
-    wsDash["!rows"]=[{hpt:38},{hpt:20},{hpt:8},{hpt:23},{hpt:25},{hpt:20},{hpt:8}];
+    setStyle(wsDash,"A16",{font:{italic:true,color:{rgb:"666666"},sz:9},alignment:{wrapText:true,vertical:"center"}});
+    setStyle(wsDash,"A17",{font:{italic:true,color:{rgb:"666666"},sz:9},alignment:{wrapText:true,vertical:"center"}});
+    // Anchos pensados para que el dashboard sea legible incluso en visores
+    // que no respetan correctamente las celdas combinadas.
+    wsDash["!cols"]=[
+      {wch:42},{wch:14},{wch:15},{wch:15},{wch:14},{wch:14},
+      {wch:14},{wch:58},{wch:14},{wch:14},{wch:14},{wch:14}
+    ];
+    wsDash["!rows"]=[
+      {hpt:38},{hpt:24},{hpt:10},{hpt:26},{hpt:30},{hpt:24},{hpt:10},
+      {hpt:26},{hpt:30},{hpt:34},{hpt:34},{hpt:34},{hpt:34},{hpt:34},
+      {hpt:8},{hpt:30},{hpt:30}
+    ];
     wsDash["!freeze"]={xSplit:0,ySplit:8,topLeftCell:"A9",activePane:"bottomLeft",state:"frozen"};
     wsDash["!printArea"]="A1:L17";
     wsDash["!views"]=[{showGridLines:false}];
