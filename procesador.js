@@ -25,14 +25,10 @@
     } else if(s.includes(",")) s=s.replace(",",".");
     const n=Number(s); return Number.isFinite(n)?n:0;
   };
-  // Equivalente al tratamiento del original: coma decimal, conversión numérica y NaN -> 0.
-  const sourceNumber = v => {
-    if(typeof v==="number") return Number.isFinite(v)?v:0;
-    const s=clean(v).replace(/,/g,".");
-    if(!s) return 0;
-    const n=Number(s);
-    return Number.isFinite(n)?n:0;
-  };
+  // VL06F exporta pesos con formato en-US: coma de miles y punto decimal.
+  // Ej.: "9,157.694" -> 9157.694 kg. Reutiliza el parser robusto
+  // que distingue formatos en-US y es-PE para evitar convertirlos en cero.
+  const sourceNumber = v => number(v);
   const readExcel = async file => {
     if(!file) throw new Error("Selecciona el archivo Excel requerido.");
     const data=await file.arrayBuffer();
