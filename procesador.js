@@ -359,14 +359,14 @@
     const wsGeneral=makeSheet(generalData);
     merge(wsGeneral,["A1:E1","A2:E2","B4:D4"]);
     const lastGeneral=generalData.length;
-    paint(wsGeneral,5,1,5,5,{fill:fill(blue),font:whiteFont,alignment:{horizontal:"center",vertical:"center",wrapText:true}});
+    paint(wsGeneral,5,1,5,5,{fill:fill(blue),font:{bold:true,color:{rgb:"000000"}},alignment:{horizontal:"center",vertical:"center",wrapText:true}});
     paint(wsGeneral,6,1,lastGeneral,1,{fill:fill(blue),font:whiteFont});
     paint(wsGeneral,6,2,lastGeneral,4,{fill:fill(blue),font:whiteFont});
     paint(wsGeneral,6,5,lastGeneral,5,{fill:fill("B4C7E7"),font:{bold:true,color:{rgb:"000000"}}});
     paint(wsGeneral,lastGeneral,1,lastGeneral,5,{font:{bold:true},border:{top:{style:"thin",color:{rgb:"8EAADB"}}}});
     setStyle(wsGeneral,"A1",{font:{bold:true,sz:16,color:{rgb:"000000"}}});
     setStyle(wsGeneral,"A2",{font:{sz:9,color:{rgb:"666666"}}});
-    paint(wsGeneral,4,1,4,5,{fill:fill(blue),font:whiteFont});
+    paint(wsGeneral,4,1,4,5,{fill:fill(blue),font:{bold:true,color:{rgb:"000000"}}});
     wsGeneral["!cols"]=[{wch:31},{wch:19},{wch:19},{wch:21},{wch:18}];
     wsGeneral["!rows"]=[{hpt:27},{hpt:18},{hpt:8},{hpt:20},{hpt:30}];
     for(let r=5;r<lastGeneral;r++){
