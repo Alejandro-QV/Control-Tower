@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "procesador.js"
       - "sap-odata.js"
       - "sap-bridge.js"
       - "bridge/**"
