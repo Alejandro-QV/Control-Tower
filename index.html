@@ -14,10 +14,12 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--text);background:
+body{position:relative;isolation:isolate;margin:0;min-height:100vh;color:var(--text);background:
  radial-gradient(ellipse at 12% -8%,rgba(36,117,190,.20),transparent 34%),
  radial-gradient(ellipse at 92% 8%,rgba(34,184,171,.09),transparent 28%),var(--bg);
  font:14px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(115,166,214,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(115,166,214,.075) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+body:after{content:"";position:fixed;width:430px;height:430px;right:-180px;top:32%;z-index:-1;pointer-events:none;border:1px solid rgba(74,168,255,.10);border-radius:50%;box-shadow:0 0 0 38px rgba(74,168,255,.025),0 0 0 82px rgba(74,168,255,.018),0 0 90px rgba(39,140,207,.08)}
 button,input{font:inherit}
 .shell{width:min(1240px,100%);margin:auto;padding:30px 34px 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
@@ -40,7 +42,13 @@ button,input{font:inherit}
 .hero h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.2px;line-height:1.13;margin:12px 0 10px;font-weight:820}
 .hero h2 span{color:#70bdff}
 .hero p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
-.hero-side{min-width:190px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:rgba(14,26,43,.72)}
+.hero-side{position:relative;isolation:isolate;overflow:hidden;min-width:235px;min-height:112px;padding:17px 19px;border:1px solid rgba(89,169,226,.25);border-radius:15px;background:linear-gradient(135deg,rgba(21,48,75,.88),rgba(14,26,43,.78));box-shadow:inset 0 1px rgba(255,255,255,.035),0 14px 35px rgba(0,0,0,.13)}
+.hero-side:after{content:"";position:absolute;z-index:-1;width:135px;height:135px;right:-30px;bottom:-76px;border:1px solid rgba(86,212,223,.28);border-radius:50%;box-shadow:0 0 0 13px rgba(86,212,223,.035),0 0 0 28px rgba(86,212,223,.025)}
+.hero-side .route{position:absolute;right:12px;top:8px;width:104px;height:70px;opacity:.82;overflow:visible}
+.hero-side .route path{fill:none;stroke:#55c9dc;stroke-width:1.2;stroke-dasharray:3 4}
+.hero-side .route circle{fill:#8bdfff;filter:drop-shadow(0 0 4px #49a8ff)}
+.hero-side small,.hero-side strong,.hero-side span{position:relative;z-index:1}
+.hero-side span{font-weight:700;letter-spacing:.2px}
 .hero-side small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.3px;font-weight:800}
 .hero-side strong{display:block;font-size:14px;margin-top:5px}
 .hero-side span{display:block;color:#8bdcc0;font-size:10px;margin-top:3px}
@@ -48,10 +56,13 @@ button,input{font:inherit}
 .section-head h3{margin:0;font-size:12px;letter-spacing:1.4px;font-weight:850}
 .section-head span{color:var(--muted);font-size:10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.module{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(20,39,63,.98),rgba(13,26,44,.98));
+.module{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(155deg,rgba(20,39,63,.98),rgba(13,26,44,.98));
  border:1px solid var(--line2);border-radius:18px;padding:23px;box-shadow:var(--shadow);transition:transform .22s,border-color .22s}
 .module:hover{transform:translateY(-3px);border-color:rgba(86,178,255,.42)}
-.module:before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--blue),transparent 78%);opacity:.85}
+.module:before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan),transparent 78%);opacity:.9}
+.module:after{content:"";position:absolute;z-index:-1;right:-42px;top:38px;width:160px;height:160px;border:1px solid rgba(95,176,238,.10);border-radius:50%;box-shadow:0 0 0 17px rgba(95,176,238,.025),0 0 0 35px rgba(95,176,238,.018);pointer-events:none}
+.module-icon{position:relative;box-shadow:0 0 22px rgba(73,168,255,.10)}
+.module-icon:after{content:"";position:absolute;width:5px;height:5px;right:-3px;top:-3px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(86,212,223,.8)}
 .module-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .module-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(69,160,235,.13);
  border:1px solid rgba(91,174,245,.24);color:#83c9ff;font-size:17px;font-weight:900}
@@ -70,7 +81,7 @@ button,input{font:inherit}
  border:1px solid rgba(119,194,255,.32);border-radius:10px;background:linear-gradient(105deg,#1766a5,#237fbd);
  color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 20px rgba(18,103,169,.19);transition:filter .2s,transform .2s}
 .btn:after{content:"→";font-size:16px;line-height:10px}
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px);box-shadow:0 10px 26px rgba(18,125,190,.28),0 0 0 1px rgba(105,204,255,.12)}
 .btn:active{transform:translateY(0)}
 .btn:disabled{opacity:.55;cursor:wait;transform:none}
 .status{font-size:10px;color:#a9bdd5;min-height:17px;margin:10px 1px 0}
@@ -86,10 +97,17 @@ button,input{font:inherit}
 .privacy-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px;background:rgba(53,201,149,.12);color:#7de0b8;font-weight:900}
 .privacy strong{display:block;font-size:11px;margin:1px 0 5px}
 .privacy p{font-size:10px;color:var(--muted);line-height:1.7;margin:0}
+.panel{position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:2px;background:linear-gradient(var(--cyan),transparent);opacity:.55}
+.log{background-image:linear-gradient(rgba(116,169,220,.035) 1px,transparent 1px);background-size:100% 24px}
 .footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#71869f;font-size:9px;letter-spacing:1.2px}
 @media(max-width:800px){.shell{padding:22px 18px}.hero{align-items:flex-start;flex-direction:column}.hero-side{width:100%}.grid{gap:13px}.module{padding:19px}.lower{grid-template-columns:1fr}}
 @media(max-width:600px){.shell{padding:17px 13px}.top{align-items:flex-start;flex-direction:column;padding-bottom:18px}.top-right{flex-wrap:wrap}.hero{padding:27px 0 20px}.hero h2{font-size:29px}.grid{grid-template-columns:1fr}.module>p{min-height:0}.footer{flex-direction:column;gap:6px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+@keyframes beacon{0%,100%{opacity:.65;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.dot{animation:beacon 2.8s ease-in-out infinite}
+@keyframes routeGlow{0%,100%{opacity:.58}50%{opacity:1}}
+.hero-side .route circle{animation:routeGlow 3.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -100,7 +118,7 @@ button,input{font:inherit}
 </header>
 <section class="hero">
  <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2>Automatiza tus reportes.<br><span>Controla cada movimiento.</span></h2><p>Procesa tus archivos exportados desde SAP y genera reportes operativos con las reglas de negocio establecidas. Selecciona el módulo, carga tus archivos y deja que Control Tower haga el trabajo.</p></div>
- <aside class="hero-side"><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
+ <aside class="hero-side"><svg class="route" viewBox="0 0 104 70" aria-hidden="true"><path d="M8 54 L31 38 L48 45 L73 18 L96 27 M31 38 L35 12 L62 8 M48 45 L66 61 L92 51"/><circle cx="8" cy="54" r="3"/><circle cx="31" cy="38" r="3"/><circle cx="48" cy="45" r="3"/><circle cx="73" cy="18" r="3"/><circle cx="96" cy="27" r="3"/><circle cx="35" cy="12" r="2.5"/><circle cx="62" cy="8" r="2.5"/><circle cx="66" cy="61" r="2.5"/><circle cx="92" cy="51" r="2.5"/></svg><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
 </section>
 <div class="section-head"><h3>MÓDULOS DE PROCESAMIENTO</h3><span>Selecciona el flujo que necesitas ejecutar</span></div>
 <section class="grid">
