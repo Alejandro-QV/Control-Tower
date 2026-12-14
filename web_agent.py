@@ -54,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
 
     def do_OPTIONS(self):
-        self.headers(204)
+        self.send_headers(204)
 
     def do_GET(self):
         if self.path == "/api/health":
@@ -73,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/api/run":
             return self.send_json({"error": "Ruta no encontrada"}, 404)
         try:
-            length = int(self.headers_in.get("Content-Length", "0"))
+            length = int(self.headers.get("Content-Length", "0"))
             if length < 1 or length > 2048:
                 return self.send_json({"error": "Solicitud inválida"}, 400)
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
