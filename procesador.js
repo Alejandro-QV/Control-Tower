@@ -35,7 +35,8 @@
     const wb=XLSX.read(data,{type:"array",cellDates:false});
     const ws=wb.Sheets[wb.SheetNames[0]];
     if(!ws) throw new Error("El archivo no contiene una hoja de datos.");
-    return XLSX.utils.sheet_to_json(ws,{defval:"",raw:false});
+    // Mantiene los valores numéricos reales de Excel; raw:false los convertía a texto localizado.
+    return XLSX.utils.sheet_to_json(ws,{defval:"",raw:true});
   };
   const checkCols=(rows,cols,label)=>{
     if(!rows.length) throw new Error(label+": el archivo no contiene registros.");
