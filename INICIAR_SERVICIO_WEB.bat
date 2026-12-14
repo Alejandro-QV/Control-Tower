@@ -20,27 +20,27 @@ REM Como alternativa, utilizar Python disponible en Windows.
 if not defined PYTHON_EXE (
     where py >nul 2>nul
     if not errorlevel 1 (
-        py -3.13 -c "import sys" >nul 2>nul
+        py -3.13 -c "import win32com.client, pywinauto, pandas, openpyxl" >nul 2>nul
         if not errorlevel 1 set "PYTHON_EXE=py -3.13"
     )
 )
 if not defined PYTHON_EXE (
     where py >nul 2>nul
     if not errorlevel 1 (
-        py -3 -c "import sys" >nul 2>nul
+        py -3 -c "import win32com.client, pywinauto, pandas, openpyxl" >nul 2>nul
         if not errorlevel 1 set "PYTHON_EXE=py -3"
     )
 )
 if not defined PYTHON_EXE (
     where python >nul 2>nul
     if not errorlevel 1 (
-        python -c "import sys" >nul 2>nul
+        python -c "import win32com.client, pywinauto, pandas, openpyxl" >nul 2>nul
         if not errorlevel 1 set "PYTHON_EXE=python"
     )
 )
 
 if not defined PYTHON_EXE (
-    echo ERROR: No se encontro Python.
+    echo ERROR: No se encontro Python con las dependencias necesarias.
     echo Ejecuta primero INICIAR_CONTROL_TOWER.bat para preparar este equipo.
     pause
     exit /b 1
