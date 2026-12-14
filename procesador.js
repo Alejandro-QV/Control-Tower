@@ -359,14 +359,14 @@
     const wsGeneral=makeSheet(generalData);
     merge(wsGeneral,["A1:E1","A2:E2","B4:D4"]);
     const lastGeneral=generalData.length;
-    paint(wsGeneral,5,1,5,5,{fill:fill(blue),font:{bold:true,color:{rgb:"000000"}},alignment:{horizontal:"center",vertical:"center",wrapText:true}});
-    paint(wsGeneral,6,1,lastGeneral,1,{fill:fill(blue),font:whiteFont});
-    paint(wsGeneral,6,2,lastGeneral,4,{fill:fill(blue),font:whiteFont});
-    paint(wsGeneral,6,5,lastGeneral,5,{fill:fill("B4C7E7"),font:{bold:true,color:{rgb:"000000"}}});
+    paint(wsGeneral,5,1,5,5,{fill:fill("4F81BD"),font:{bold:true,color:{rgb:"000000"}},alignment:{horizontal:"center",vertical:"center",wrapText:true}});
+    paint(wsGeneral,6,1,lastGeneral,1,{fill:fill("4F81BD"),font:whiteFont});
+    paint(wsGeneral,6,2,lastGeneral,4,{fill:fill("4F81BD"),font:whiteFont});
+    paint(wsGeneral,6,5,lastGeneral,5,{fill:fill("B9CDE5"),font:{bold:true,color:{rgb:"000000"}}});
     paint(wsGeneral,lastGeneral,1,lastGeneral,5,{font:{bold:true},border:{top:{style:"thin",color:{rgb:"8EAADB"}}}});
     setStyle(wsGeneral,"A1",{font:{bold:true,sz:16,color:{rgb:"000000"}}});
     setStyle(wsGeneral,"A2",{font:{sz:9,color:{rgb:"666666"}}});
-    paint(wsGeneral,4,1,4,5,{fill:fill(blue),font:{bold:true,color:{rgb:"000000"}}});
+    paint(wsGeneral,4,1,4,5,{fill:fill("4F81BD"),font:{bold:true,color:{rgb:"000000"}}});
     wsGeneral["!cols"]=[{wch:31},{wch:19},{wch:19},{wch:21},{wch:18}];
     wsGeneral["!rows"]=[{hpt:27},{hpt:18},{hpt:8},{hpt:20},{hpt:30}];
     for(let r=5;r<lastGeneral;r++){
@@ -391,7 +391,7 @@
       if(rows.length){
         // TableStyleMedium2 del Excel original: filas alternadas azul pálido/blanco.
         for(let r=5;r<=last;r++){
-          const rowFill=(r-5)%2===0?"D9E2F3":"FFFFFF";
+          const rowFill=(r-5)%2===0?"DCE6F2":"FFFFFF";
           paint(ws,r,1,r,headers.length,{fill:fill(rowFill),border:borderBottom});
         }
         for(let c=1;c<=headers.length;c++){
@@ -498,7 +498,7 @@
     if(data.length){
       paint(wsData,2,1,2+data.length,headers.length,{border:edge});
       for(let r=2;r<=1+data.length;r++){
-        const rowFill=(r-1)%2===0?"D9E2F3":"FFFFFF";
+        const rowFill=(r-1)%2===0?"DCE6F2":"FFFFFF";
         paint(wsData,r,1,r,headers.length,{fill:solid(rowFill),border:edge});
       }
     }
