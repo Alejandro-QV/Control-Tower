@@ -16,6 +16,14 @@
     } else if(s.includes(",")) s=s.replace(",",".");
     const n=Number(s); return Number.isFinite(n)?n:0;
   };
+  // Equivalente al tratamiento del original: coma decimal, conversión numérica y NaN -> 0.
+  const sourceNumber = v => {
+    if(typeof v==="number") return Number.isFinite(v)?v:0;
+    const s=clean(v).replace(/,/g,".");
+    if(!s) return 0;
+    const n=Number(s);
+    return Number.isFinite(n)?n:0;
+  };
   const readExcel = async file => {
     if(!file) throw new Error("Selecciona el archivo Excel requerido.");
     const data=await file.arrayBuffer();
@@ -59,16 +67,17 @@
     checkCols(vlRows,["Entrega","Documento compras","Peso total","Centro","Destinatario mcía."],"VL06F");
     checkCols(recoRows,["Pedido"],"RECO");
 
-    const recoSet=new Set(recoRows.map(r=>normDoc(r.Pedido)).filter(x=>x && !/^Detalle Ruta/i.test(x)));
+    const recoValid=recoRows.map(r=>normDoc(r.Pedido)).filter(x=>x && !/^Detalle Ruta/i.test(x));
+    const recoSet=new Set(recoValid);
     const groups=new Map();
     const classified=vlRows.map(src=>{
       const r={...src};
       r["Documento compras"]=normDoc(r["Documento compras"]);
       r.Centro=clean(r.Centro);
       r["Destinatario mcía."]=clean(r["Destinatario mcía."]);
-      r["Peso total"]=number(r["Peso total"]);
+      r["Peso total"]=sourceNumber(r["Peso total"]);
       r.Motivo="";
-      if(!r.Centro || !r["Destinatario mcía."]) return r;
+      // El original agrupa también la fila de total general de SAP (Centro/Destino vacíos).
       const key=r.Centro+"\u0000"+r["Destinatario mcía."];
       if(!groups.has(key)) groups.set(key,{
         centro:r.Centro,destino:r["Destinatario mcía."],items:[],total:0,covered:0
@@ -277,6 +286,7 @@
     // 2. Fuente Cuadro: hoja auxiliar oculta que alimenta el cuadro cruzado.
     const sourceRows=[["Centro → Destino","Motivo","Peso TN"]];
     const filteredSummary=summary.filter(s=>{
+      if(!clean(s.Centro)||!clean(s["Destinatario mcía."])||!clean(s.Motivo)) return false;
       const a=names[s.Centro]||s.Centro, b=names[s["Destinatario mcía."]]||s["Destinatario mcía."];
       return s.Centro!==s["Destinatario mcía."] && a.trim().toLocaleLowerCase()!==b.trim().toLocaleLowerCase();
     });
@@ -298,17 +308,14 @@
       const a=XLSX.utils.encode_cell({r,c:weightCol});
       if(wsVL[a]) wsVL[a].z="#,##0.00;[Red]-#,##0.00;-";
     }
-    wsVL["!cols"]=vlHeaders.map(h=>({wch:Math.min(Math.max(String(h).length+3,14),34)}));
-    wsVL["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(classified.length,1),c:vlHeaders.length-1}})};
-    wsVL["!freeze"]={xSplit:0,ySplit:1,topLeftCell:"A2",activePane:"bottomLeft",state:"frozen"};
+    // La hoja VL06F original conserva el diseño plano de exportación, sin autofiltro ni anchos personalizados.
     XLSX.utils.book_append_sheet(book,wsVL,"VL06F Clasificado");
 
     // 4. Resumen: una fila por Centro-Destino y una fila final de totales.
     const summaryHeaders=["Centro","Destinatario mcía.","Peso pendiente TN","Peso contemplado RECO TN","Cobertura RECO (%)","Motivo"];
-    const totalPending=sum(summary,s=>s["Peso pendiente TN"]);
-    const totalCovered=sum(summary,s=>s["Peso contemplado RECO TN"]);
+    // El original no agrega una fila de total manual en Resumen. La fila sin Centro/Destino,
+    // si viene en VL06F, permanece como grupo propio y queda clasificada como No prioritario.
     const summaryData=[summaryHeaders,...summary.map(s=>summaryHeaders.map(h=>s[h]??""))];
-    summaryData.push(["","",round(totalPending,2),round(totalCovered,2),totalPending?round(totalCovered/totalPending*100,2):0,"Total general"]);
     const wsSummary=makeSheet(summaryData);
     [2,3,4].forEach(idx=>{
       for(let r=1;r<summaryData.length;r++){
@@ -316,7 +323,6 @@
         if(wsSummary[a]) wsSummary[a].z="#,##0.00;[Red]-#,##0.00;-";
       }
     });
-    wsSummary["!cols"]=[{wch:14},{wch:22},{wch:20},{wch:24},{wch:19},{wch:24}];
     XLSX.utils.book_append_sheet(book,wsSummary,"Resumen");
 
     // 5. Cuadro General: conserva los motivos y el diseño de tabla cruzada del reporte.
@@ -374,7 +380,11 @@
       setStyle(ws,"A2",{font:{sz:9,italic:true,color:{rgb:"666666"}}});
       paint(ws,4,1,4,headers.length,{fill:fill(blue),font:whiteFont,alignment:{horizontal:"center",vertical:"center",wrapText:true}});
       if(rows.length){
-        paint(ws,5,1,last,headers.length,{border:borderBottom});
+        // TableStyleMedium2 del Excel original: filas alternadas azul pálido/blanco.
+        for(let r=5;r<=last;r++){
+          const rowFill=(r-5)%2===0?"D9E2F3":"FFFFFF";
+          paint(ws,r,1,r,headers.length,{fill:fill(rowFill),border:borderBottom});
+        }
         for(let c=1;c<=headers.length;c++){
           for(let r=4;r<last;r++){
             const a=XLSX.utils.encode_cell({r,c:c-1});
@@ -407,7 +417,7 @@
 
     book.Workbook=book.Workbook||{};
     book.Workbook.Sheets=book.SheetNames.map(n=>({name:n,Hidden:n==="Fuente Cuadro"?2:0}));
-    return {wb:book,rows:classified.length,reco:recoSet.size,valid:dash.length,summary:summary.length};
+    return {wb:book,rows:classified.length,reco:recoValid.length,recoUnique:recoSet.size,valid:dash.length,summary:summary.length};
   }
   function round(n,d){const p=10**d;return Math.round((n+Number.EPSILON)*p)/p;}
   function processTTII(source){
@@ -439,8 +449,8 @@
       const out=processTTNN(vl,reco);
       const stamp=new Date().toISOString().replace(/\D/g,"").slice(0,14);
       download(out.wb,"Reporte_Entregas_Clasificado_"+stamp+".xlsx");
-      $("ttnnStatus").textContent=out.rows+" filas VL06F · "+out.reco+" pedidos RECO identificados · "+out.valid+" líneas válidas";
-      log("TTNN completado. Se generaron 8 hojas.");
+      $("ttnnStatus").textContent=out.rows+" filas VL06F · "+out.reco+" registros RECO considerados ("+out.recoUnique+" pedidos distintos) · "+out.valid+" líneas válidas";
+      log("TTNN completado. Se generaron 8 hojas en el orden del reporte original.");
     }catch(e){log(e.message,"error");$("ttnnStatus").textContent=e.message;alert(e.message);}
     finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTNN";}
   }
