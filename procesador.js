@@ -80,7 +80,7 @@
       return r;
     });
 
-    const reasons=["Falta de Unidad","No prioritario","Por consolidación"];
+    const reasons=["Falta de Unidad","Por consolidación","No prioritario"];
     const summary=[];
     for(const g of groups.values()){
       const coverage=g.total>0?g.covered/g.total:0;
@@ -226,7 +226,7 @@
     const noPrioritario=reasonStats.find(x=>x.Motivo==="No prioritario");
     const mayorCentro=byCenter[0], mayorDestino=byDest[0], mayorRuta=routeRows[0];
     const observations=[
-      fmt(totalTN?falta["Peso TN"]/totalTN*100:0)+"% del peso está clasificado como Falta de Unidad.",
+      (totalTN?falta["Peso TN"]/totalTN*100:0).toFixed(1)+"% del peso está clasificado como Falta de Unidad.",
       fmt(consolidacion["Peso TN"])+" TN requieren consolidación.",
       fmt(noPrioritario["Peso TN"])+" TN corresponden a No prioritario.",
       mayorCentro?"Centro con mayor peso: "+mayorCentro["Centro nombre"]+" ("+fmt(mayorCentro["Peso total TN"])+" TN).":"Sin datos de centros.",
@@ -234,7 +234,7 @@
       mayorRuta?"Ruta con mayor Falta de Unidad: "+mayorRuta.Ruta+" ("+fmt(mayorRuta["Falta de Unidad TN"])+" TN).":"Sin datos de rutas."
     ];
     observations.forEach((s,i)=>dashData[8+i][7]="• "+s);
-    dashData[15][0]="Base: "+fmt(valid.length)+" líneas válidas VL06F | "+totalDeliveries+" entregas distintas | "+totalDocs+" documentos de compra | "+(vlRows.length-valid.length)+" filas sin identificadores excluidas.";
+    dashData[15][0]="Base: "+valid.length.toLocaleString("en-US")+" líneas válidas VL06F | "+totalDeliveries+" entregas distintas | "+totalDocs+" documentos de compra | "+(vlRows.length-valid.length)+" filas sin identificadores excluidas.";
     dashData[16][0]="KPIs calculados desde líneas válidas, excluyendo filas sin Entrega/Centro/Destino. Incluye rutas origen=destino; el Cuadro General las excluye.";
     const wsDash=makeSheet(dashData);
     merge(wsDash,["A1:L1","A2:L2","A4:D4","A5:D6","E4:H4","E5:H6","I4:L4","I5:L6","A8:E8","H8:L8","A16:L16","A17:L17"]);
@@ -346,7 +346,7 @@
     const lastGeneral=generalData.length;
     paint(wsGeneral,5,1,5,5,{fill:fill(blue),font:whiteFont,alignment:{horizontal:"center",vertical:"center",wrapText:true}});
     paint(wsGeneral,6,1,lastGeneral,1,{fill:fill(blue),font:whiteFont});
-    paint(wsGeneral,6,2,lastGeneral-1,4,{fill:fill(blue),font:whiteFont});
+    paint(wsGeneral,6,2,lastGeneral,4,{fill:fill(blue),font:whiteFont});
     paint(wsGeneral,6,5,lastGeneral,5,{fill:fill("B4C7E7"),font:{bold:true,color:{rgb:"000000"}}});
     paint(wsGeneral,lastGeneral,1,lastGeneral,5,{font:{bold:true},border:{top:{style:"thin",color:{rgb:"8EAADB"}}}});
     setStyle(wsGeneral,"A1",{font:{bold:true,sz:16,color:{rgb:"000000"}}});
@@ -440,7 +440,7 @@
       const stamp=new Date().toISOString().replace(/\D/g,"").slice(0,14);
       download(out.wb,"Reporte_Entregas_Clasificado_"+stamp+".xlsx");
       $("ttnnStatus").textContent=out.rows+" filas VL06F · "+out.reco+" pedidos RECO identificados · "+out.valid+" líneas válidas";
-      log("TTNN completado. Se generaron 7 hojas.");
+      log("TTNN completado. Se generaron 8 hojas.");
     }catch(e){log(e.message,"error");$("ttnnStatus").textContent=e.message;alert(e.message);}
     finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTNN";}
   }
