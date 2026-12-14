@@ -427,17 +427,88 @@
       const weight=number(x["Peso total"]);
       x["Centro → Destino"]=clean(x.Centro)+" → "+clean(x["Destinatario mcía."]);
       x["Peso TN"]=weight/1000;
-      delete x.Centro; delete x["Destinatario mcía."];
+      delete x.Centro;
+      delete x["Destinatario mcía."];
       return x;
     });
-    if(!data.length)throw new Error("No existen registros válidos para generar el reporte TTII.");
-    const map=new Map();
-    for(const r of data){const k=r["Centro → Destino"];map.set(k,(map.get(k)||0)+r["Peso TN"]);}
-    const general=[...map.entries()].map(([route,weight])=>({"Centro → Destino":route,"Por consolidación":round(weight,3),"Total general":round(weight,3)}));
+    if(!data.length) throw new Error("No existen registros válidos para generar el reporte TTII.");
+
+    const routeMap=new Map();
+    for(const r of data){
+      const route=r["Centro → Destino"];
+      routeMap.set(route,(routeMap.get(route)||0)+r["Peso TN"]);
+    }
+    const routes=[...routeMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],"es"));
+
     const wb=XLSX.utils.book_new();
-    addSheet(wb,"Datos TTII",data,Object.keys(data[0]));
-    addSheet(wb,"Cuadro General",general,["Centro → Destino","Por consolidación","Total general"]);
-    return {wb,rows:data.length};
+    const make=rows=>XLSX.utils.aoa_to_sheet(rows);
+    const solid=rgb=>({patternType:"solid",fgColor:{rgb}});
+    const edge={bottom:{style:"thin",color:{rgb:"B4C7E7"}}};
+    const setCell=(ws,addr,style)=>{
+      if(!ws[addr]) ws[addr]={t:"s",v:""};
+      ws[addr].s=Object.assign({},ws[addr].s||{},style);
+    };
+    const paint=(ws,r1,c1,r2,c2,style)=>{
+      for(let r=r1-1;r<r2;r++) for(let c=c1-1;c<c2;c++){
+        const addr=XLSX.utils.encode_cell({r,c});
+        if(!ws[addr]) ws[addr]={t:"s",v:""};
+        ws[addr].s=Object.assign({},ws[addr].s||{},style);
+      }
+    };
+
+    // Cuadro General: misma disposición visible que la tabla dinámica TTII original.
+    const cuadroData=[
+      ["REPORTE GENERAL DE TRASLADOS INTERNOS","",""],
+      ["Sumatoria de peso por Centro y Destino - Por consolidación","",""],
+      ["","",""],
+      ["Centro → Destino","Por consolidación","Total general"],
+      ...routes.map(([route,weight])=>[route,weight,weight])
+    ];
+    const wsCuadro=make(cuadroData);
+    setCell(wsCuadro,"A1",{font:{bold:true,sz:16,color:{rgb:"000000"}}});
+    setCell(wsCuadro,"A2",{font:{sz:11,color:{rgb:"000000"}}});
+    paint(wsCuadro,4,1,4,3,{fill:solid("4F81BD"),font:{bold:true,color:{rgb:"000000"}},alignment:{vertical:"center"}});
+    if(routes.length) paint(wsCuadro,5,1,4+routes.length,3,{fill:solid("4F81BD"),font:{bold:true,color:{rgb:"FFFFFF"}}});
+    for(let r=5;r<=4+routes.length;r++){
+      for(const col of ["B","C"]) setCell(wsCuadro,col+r,{numFmt:"#,##0.000;[Red]-#,##0.000;-"});
+    }
+    wsCuadro["!cols"]=[{wch:25},{wch:20},{wch:20}];
+    wsCuadro["!rows"]=[{hpt:27}];
+    XLSX.utils.book_append_sheet(wb,wsCuadro,"Cuadro General");
+
+    // Datos TTII: mismas columnas, filtros, anchos y tres decimales del original.
+    const headers=Object.keys(data[0]);
+    const dataRows=[headers,...data.map(r=>headers.map(h=>r[h]??""))];
+    const wsData=make(dataRows);
+    paint(wsData,1,1,1,headers.length,{
+      fill:solid("1F4E78"),
+      font:{bold:true,color:{rgb:"FFFFFF"}},
+      alignment:{vertical:"center",wrapText:true}
+    });
+    if(data.length){
+      paint(wsData,2,1,2+data.length,headers.length,{border:edge});
+      for(let r=2;r<=1+data.length;r++){
+        const rowFill=(r-1)%2===0?"D9E2F3":"FFFFFF";
+        paint(wsData,r,1,r,headers.length,{fill:solid(rowFill),border:edge});
+      }
+    }
+    const weightCol=headers.indexOf("Peso TN");
+    if(weightCol>=0){
+      for(let r=1;r<dataRows.length;r++){
+        const addr=XLSX.utils.encode_cell({r,c:weightCol});
+        if(wsData[addr]) wsData[addr].z="#,##0.000;[Red]-#,##0.000;-";
+      }
+    }
+    wsData["!cols"]=headers.map((h,c)=>{
+      let max=String(h).length;
+      for(const row of dataRows.slice(1)) max=Math.max(max,String(row[c]??"").length);
+      return {wch:Math.min(max+3,35)};
+    });
+    wsData["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:data.length,c:headers.length-1}})};
+    wsData["!freeze"]={xSplit:0,ySplit:1,topLeftCell:"A2",activePane:"bottomLeft",state:"frozen"};
+    XLSX.utils.book_append_sheet(wb,wsData,"Datos TTII");
+
+    return {wb,rows:data.length,routes:routes.length};
   }
   async function runTTNN(){
     const btn=$("runTTNN");btn.disabled=true;btn.textContent="PROCESANDO…";
@@ -463,7 +534,7 @@
       const stamp=new Date().toISOString().replace(/[-:T]/g,"").slice(0,15);
       download(out.wb,"Reporte_TTII_FINAL_"+stamp+".xlsx");
       $("ttiiStatus").textContent=out.rows+" registros procesados";
-      log("TTII completado. Se generaron Datos TTII y Cuadro General.");
+      log("TTII completado. Se generaron Cuadro General y Datos TTII con el formato del original.");
     }catch(e){log(e.message,"error");$("ttiiStatus").textContent=e.message;alert(e.message);}
     finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTII";}
   }
