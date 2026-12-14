@@ -6,6 +6,15 @@
   };
   const clean = v => v == null ? "" : String(v).trim();
   const normDoc = v => clean(v).replace(/\.0$/,"");
+  // Identifica la fila resumen de SAP cuando las celdas de texto apuntan a una cadena compartida vacía.
+  const normalizeSapTotalRow = source => {
+    const r={...source};
+    const fields=["Entrega","Documento compras","Material","Denominación de posición","Un.medida venta","Centro","Destinatario mcía.","Prioridad de entrega","Ruta"];
+    const tokens=fields.map(k=>clean(r[k])).filter(Boolean);
+    const placeholder=!clean(r["Cantidad entrega"]) && tokens.length>=7 && tokens.every(v=>v===tokens[0]);
+    if(placeholder) for(const k of fields) if(k in r) r[k]="";
+    return r;
+  };
   const number = v => {
     if(typeof v==="number") return Number.isFinite(v)?v:0;
     let s=clean(v).replace(/\s/g,"");
@@ -71,7 +80,7 @@
     const recoSet=new Set(recoValid);
     const groups=new Map();
     const classified=vlRows.map(src=>{
-      const r={...src};
+      const r=normalizeSapTotalRow(src);
       r["Documento compras"]=normDoc(r["Documento compras"]);
       r.Centro=clean(r.Centro);
       r["Destinatario mcía."]=clean(r["Destinatario mcía."]);
@@ -422,7 +431,8 @@
   function round(n,d){const p=10**d;return Math.round((n+Number.EPSILON)*p)/p;}
   function processTTII(source){
     checkCols(source,["Centro","Destinatario mcía.","Peso total"],"TTII");
-    const data=source.filter(r=>clean(r.Centro)&&clean(r["Destinatario mcía."])).map(r=>{
+    const normalized=source.map(normalizeSapTotalRow);
+    const data=normalized.filter(r=>clean(r.Centro)&&clean(r["Destinatario mcía."])).map(r=>{
       const x={...r};
       const weight=number(x["Peso total"]);
       x["Centro → Destino"]=clean(x.Centro)+" → "+clean(x["Destinatario mcía."]);
