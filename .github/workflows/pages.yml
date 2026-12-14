@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "sap-odata.js"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
