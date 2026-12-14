@@ -1,28 +1,130 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1120"><title>Control Tower | Reportes Excel</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>Control Tower | Logistics Operations</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1120;--panel:#111c30;--line:#263a56;--text:#f1f5f9;--muted:#91a4bc;--blue:#2782c7;--green:#12b886;--red:#f87171}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142744 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",Inter,system-ui,sans-serif}
-.shell{max-width:1120px;margin:auto;padding:30px 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding-bottom:22px}.brand{display:flex;align-items:center;gap:14px}.mark{width:46px;height:46px;border:1px solid #347ac2;border-radius:13px;display:grid;place-items:center;background:#102d4d;color:#62b4ff;font-size:22px;font-weight:800}.eyebrow{font-size:11px;letter-spacing:2px;color:#62b4ff;font-weight:800}.brand h1{font-size:25px;letter-spacing:1px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.8px}.pill{background:#123c35;color:#8be0bd;border:1px solid #246453;border-radius:30px;padding:9px 14px;font-size:11px;font-weight:800;letter-spacing:.5px}
-.hero{padding:28px 0 18px}.hero h2{font-size:25px;margin:0 0 5px}.hero p{color:var(--muted);margin:0;max-width:850px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}.module{background:linear-gradient(145deg,#192a43,#121e32);border:1px solid var(--line);border-radius:14px;padding:20px}.tag{font-size:10px;color:#69c5ff;font-weight:800;letter-spacing:1px}.module h3{font-size:20px;margin:7px 0}.module p,.help{font-size:12px;color:var(--muted)}.filebox{border:1px dashed #45617f;background:#0d192b;border-radius:10px;padding:13px;margin:13px 0}.filebox label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.filebox input{width:100%;color:var(--muted);font-size:12px}.filename{display:block;color:#82bdf0;font-size:11px;margin-top:6px;overflow-wrap:anywhere}.btn{background:#1c5a8e;color:white;padding:12px 17px;border:0;border-radius:8px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}.btn:hover{background:#2675b5}.btn:disabled{opacity:.55;cursor:wait}.status{font-size:11px;color:#9eb4ce;min-height:18px;margin:9px 0 0}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.log{font:11px/1.8 ui-monospace,Consolas,monospace;color:#9eb4ce;white-space:pre-wrap;min-height:95px;max-height:200px;overflow:auto}.note{font-size:12px;color:var(--muted)}.note strong{color:#dbeafe}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#71849d;font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between}
-@media(max-width:760px){.shell{padding:20px 14px}.top{align-items:flex-start;flex-direction:column}.grid,.lower{grid-template-columns:1fr}}
-</style></head><body><main class="shell">
-<header class="top"><div class="brand"><div class="mark">CT</div><div><div class="eyebrow">LOGISTICS AUTOMATION SYSTEM</div><h1>CONTROL TOWER</h1><p>SUPPLY CHAIN OPERATIONS</p></div></div><div class="pill">PROCESAMIENTO LOCAL EN EL NAVEGADOR</div></header>
-<section class="hero"><h2>Generador de reportes operativos</h2><p>Sube los archivos Excel descargados desde SAP y Control Tower aplicará las reglas de negocio para construir el reporte final. No necesitas instalar programas ni conectarte a SAP desde esta página.</p></section>
-<section class="grid">
-<div class="module"><span class="tag">01 · TTII</span><h3>Reporte de Traslados Internos</h3><p>Sube el Excel exportado de TTII. Se generará la hoja de datos y el cuadro general agrupado por Centro → Destino.</p>
-<div class="filebox"><label for="ttiiFile">ARCHIVO EXCEL TTII</label><input id="ttiiFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="ttiiFileName">Ningún archivo seleccionado</span></div>
-<button class="btn" id="runTTII">GENERAR REPORTE TTII</button><div class="status" id="ttiiStatus"></div></div>
-<div class="module"><span class="tag">02 · TTNN</span><h3>Reporte de Entregas Pendientes</h3><p>Sube los dos archivos: VL06F y RECO. Se cruzarán los pedidos y se aplicarán las reglas de clasificación existentes.</p>
-<div class="filebox"><label for="vl06fFile">1. ARCHIVO VL06F</label><input id="vl06fFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="vl06fFileName">Ningún archivo seleccionado</span></div>
-<div class="filebox"><label for="recoFile">2. ARCHIVO RECO</label><input id="recoFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="recoFileName">Ningún archivo seleccionado</span></div>
-<button class="btn" id="runTTNN">GENERAR REPORTE TTNN</button><div class="status" id="ttnnStatus"></div></div>
+:root{
+ --bg:#08111f;--surface:#0e1a2b;--surface2:#122239;--surface3:#172b45;
+ --line:rgba(148,173,205,.16);--line2:rgba(148,173,205,.27);
+ --text:#edf4ff;--muted:#8fa3bd;--blue:#49a8ff;--cyan:#56d4df;
+ --green:#35c995;--shadow:0 22px 60px rgba(0,0,0,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);background:
+ radial-gradient(ellipse at 12% -8%,rgba(36,117,190,.20),transparent 34%),
+ radial-gradient(ellipse at 92% 8%,rgba(34,184,171,.09),transparent 28%),var(--bg);
+ font:14px/1.55 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+button,input{font:inherit}
+.shell{width:min(1240px,100%);margin:auto;padding:30px 34px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;
+ background:linear-gradient(145deg,#1d75b9,#16416e);border:1px solid rgba(111,190,255,.42);
+ box-shadow:0 8px 24px rgba(32,126,198,.24);color:white;font-size:18px;font-weight:900;letter-spacing:-1px}
+.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:800;color:#70bdff}
+.brand h1{font-size:21px;line-height:1.2;letter-spacing:1.6px;margin:3px 0 0;font-weight:850}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:10px;letter-spacing:2px}
+.top-right{display:flex;align-items:center;gap:10px}
+.live{display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(53,201,149,.25);
+ background:rgba(30,145,105,.10);border-radius:999px;color:#9ce8ca;font-size:10px;font-weight:800;letter-spacing:.8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(53,201,149,.12)}
+.local{padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:#a9bdd5;font-size:10px;font-weight:700;letter-spacing:.45px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:34px 0 25px}
+.hero-copy{max-width:720px}
+.kicker{display:flex;align-items:center;gap:9px;color:#72c5ff;font-size:10px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+.kicker:before{content:"";width:22px;height:2px;background:var(--cyan);border-radius:2px}
+.hero h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.2px;line-height:1.13;margin:12px 0 10px;font-weight:820}
+.hero h2 span{color:#70bdff}
+.hero p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
+.hero-side{min-width:190px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:rgba(14,26,43,.72)}
+.hero-side small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.3px;font-weight:800}
+.hero-side strong{display:block;font-size:14px;margin-top:5px}
+.hero-side span{display:block;color:#8bdcc0;font-size:10px;margin-top:3px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:5px 0 13px}
+.section-head h3{margin:0;font-size:12px;letter-spacing:1.4px;font-weight:850}
+.section-head span{color:var(--muted);font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.module{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(20,39,63,.98),rgba(13,26,44,.98));
+ border:1px solid var(--line2);border-radius:18px;padding:23px;box-shadow:var(--shadow);transition:transform .22s,border-color .22s}
+.module:hover{transform:translateY(-3px);border-color:rgba(86,178,255,.42)}
+.module:before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--blue),transparent 78%);opacity:.85}
+.module-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.module-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(69,160,235,.13);
+ border:1px solid rgba(91,174,245,.24);color:#83c9ff;font-size:17px;font-weight:900}
+.tag{display:block;color:#73c4ff;font-size:9px;font-weight:850;letter-spacing:1.6px;margin-top:17px}
+.module h3{font-size:20px;letter-spacing:-.35px;margin:5px 0 7px}
+.module>p{color:var(--muted);font-size:12px;line-height:1.7;margin:0;min-height:42px}
+.module-badge{white-space:nowrap;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(6,17,31,.35);color:#a8bdd5;font-size:9px;font-weight:800;letter-spacing:.7px}
+.filebox{border:1px dashed rgba(116,156,199,.38);background:rgba(5,16,29,.42);border-radius:12px;padding:14px 15px;margin:15px 0 0;transition:border-color .2s,background .2s}
+.filebox:focus-within,.filebox:hover{border-color:rgba(81,177,255,.7);background:rgba(22,55,86,.35)}
+.filebox label{display:flex;align-items:center;gap:8px;color:#dbeaff;font-size:10px;font-weight:850;letter-spacing:.8px;margin-bottom:9px}
+.filebox label:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--cyan)}
+.filebox input{width:100%;max-width:100%;color:var(--muted);font-size:11px}
+.filebox input::file-selector-button{border:1px solid rgba(97,164,220,.3);background:#183452;color:#dceeff;padding:7px 11px;border-radius:7px;margin-right:10px;font-size:10px;font-weight:750;cursor:pointer}
+.filename{display:block;color:#79bfff;font-size:10px;margin-top:9px;overflow-wrap:anywhere}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:16px;padding:13px 16px;
+ border:1px solid rgba(119,194,255,.32);border-radius:10px;background:linear-gradient(105deg,#1766a5,#237fbd);
+ color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 20px rgba(18,103,169,.19);transition:filter .2s,transform .2s}
+.btn:after{content:"→";font-size:16px;line-height:10px}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.status{font-size:10px;color:#a9bdd5;min-height:17px;margin:10px 1px 0}
+.lower{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.85fr);gap:16px;margin-top:19px}
+.panel{background:rgba(14,26,43,.78);border:1px solid var(--line);border-radius:15px;padding:18px 20px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.panel-title h3{font-size:10px;letter-spacing:1.3px;margin:0;font-weight:900}
+.panel-title span{color:var(--muted);font-size:9px}
+.log{font:10px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9fb5ce;white-space:pre-wrap;min-height:90px;max-height:175px;overflow:auto;padding:12px 13px;border-radius:9px;background:#091422;border:1px solid rgba(130,160,195,.12)}
+.clear{width:auto;margin-top:11px;padding:8px 11px;background:transparent;border:1px solid var(--line2);box-shadow:none;color:#b6c9df;font-size:9px}
+.clear:after{content:""}
+.privacy{display:flex;align-items:flex-start;gap:12px}
+.privacy-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px;background:rgba(53,201,149,.12);color:#7de0b8;font-weight:900}
+.privacy strong{display:block;font-size:11px;margin:1px 0 5px}
+.privacy p{font-size:10px;color:var(--muted);line-height:1.7;margin:0}
+.footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#71869f;font-size:9px;letter-spacing:1.2px}
+@media(max-width:800px){.shell{padding:22px 18px}.hero{align-items:flex-start;flex-direction:column}.hero-side{width:100%}.grid{gap:13px}.module{padding:19px}.lower{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:17px 13px}.top{align-items:flex-start;flex-direction:column;padding-bottom:18px}.top-right{flex-wrap:wrap}.hero{padding:27px 0 20px}.hero h2{font-size:29px}.grid{grid-template-columns:1fr}.module>p{min-height:0}.footer{flex-direction:column;gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <div class="brand"><div class="mark">CT</div><div><div class="eyebrow">LOGISTICS AUTOMATION SYSTEM</div><h1>CONTROL TOWER</h1><p>SUPPLY CHAIN OPERATIONS</p></div></div>
+ <div class="top-right"><div class="live"><i class="dot"></i> SISTEMA DISPONIBLE</div><div class="local">PROCESAMIENTO LOCAL · 100% PRIVADO</div></div>
+</header>
+<section class="hero">
+ <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2>Automatiza tus reportes.<br><span>Controla cada movimiento.</span></h2><p>Procesa tus archivos exportados desde SAP y genera reportes operativos con las reglas de negocio establecidas. Selecciona el módulo, carga tus archivos y deja que Control Tower haga el trabajo.</p></div>
+ <aside class="hero-side"><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
 </section>
-<section class="panel"><h3>REGISTRO DE ACTIVIDAD</h3><div id="logs" class="log">Control Tower listo. Selecciona los archivos Excel para comenzar.</div><button class="btn" id="clearLogs" style="width:auto">LIMPIAR REGISTRO</button></section>
-<section class="panel note"><strong>Privacidad:</strong> los archivos se procesan dentro del navegador de la computadora. No se envían a un servidor de Control Tower.</section>
-<footer><span>CONTROL TOWER · GAQV</span><span>EXCEL PROCESSOR · BUILD 2.0</span></footer>
+<div class="section-head"><h3>MÓDULOS DE PROCESAMIENTO</h3><span>Selecciona el flujo que necesitas ejecutar</span></div>
+<section class="grid">
+ <article class="module">
+  <div class="module-head"><div class="module-icon">↗</div><span class="module-badge">01 / UN ARCHIVO</span></div>
+  <span class="tag">TRASLADOS INTERNOS · TTII</span><h3>Reporte de Traslados Internos</h3><p>Organiza los movimientos internos y genera el cuadro general agrupado por Centro y Destino.</p>
+  <div class="filebox"><label for="ttiiFile">ARCHIVO EXCEL TTII</label><input id="ttiiFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="ttiiFileName">Ningún archivo seleccionado</span></div>
+  <button class="btn" id="runTTII">GENERAR REPORTE TTII</button><div class="status" id="ttiiStatus"></div>
+ </article>
+ <article class="module">
+  <div class="module-head"><div class="module-icon">⇄</div><span class="module-badge">02 / DOS ARCHIVOS</span></div>
+  <span class="tag">ENTREGAS PENDIENTES · TTNN</span><h3>Reporte de Entregas Pendientes</h3><p>Concilia la información VL06F y RECO, cruza pedidos y aplica las reglas de clasificación operativa.</p>
+  <div class="filebox"><label for="vl06fFile">01 · ARCHIVO VL06F</label><input id="vl06fFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="vl06fFileName">Ningún archivo seleccionado</span></div>
+  <div class="filebox"><label for="recoFile">02 · ARCHIVO RECO</label><input id="recoFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="recoFileName">Ningún archivo seleccionado</span></div>
+  <button class="btn" id="runTTNN">GENERAR REPORTE TTNN</button><div class="status" id="ttnnStatus"></div>
+ </article>
+</section>
+<section class="lower">
+ <div class="panel"><div class="panel-title"><h3>REGISTRO DE ACTIVIDAD</h3><span>SEGUIMIENTO DEL PROCESO</span></div><div id="logs" class="log">Control Tower listo. Selecciona los archivos Excel para comenzar.</div><button class="btn clear" id="clearLogs">LIMPIAR REGISTRO</button></div>
+ <div class="panel privacy"><div class="privacy-icon">✓</div><div><strong>Tus archivos permanecen contigo</strong><p>Los documentos se procesan directamente en el navegador de tu computadora. No se envían a un servidor externo de Control Tower.</p></div></div>
+</section>
+<footer class="footer"><span>CONTROL TOWER · GAQV</span><span>LOGISTICS OPERATIONS PLATFORM · BUILD 3.0</span></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-<script src="./procesador.js?v=20261214-0205"></script></body></html>
+<script src="./procesador.js?v=20261214-visual-3"></script>
+</body>
+</html>
