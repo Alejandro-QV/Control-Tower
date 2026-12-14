@@ -36,8 +36,8 @@ def process_state():
     return data
 
 class Handler(BaseHTTPRequestHandler):
-    def headers(self, status=200):
-        origin = self.headers_in.get("Origin", "")
+    def send_headers(self, status=200):
+        origin = self.headers.get("Origin", "")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def send_json(self, payload, status=200):
-        self.headers(status)
+        self.send_headers(status)
         self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
 
     def do_OPTIONS(self):
@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_json({"error": "Ruta no encontrada"}, 404)
 
     def do_POST(self):
-        origin = self.headers_in.get("Origin", "")
+        origin = self.headers.get("Origin", "")
         if origin not in ALLOWED_ORIGINS:
             return self.send_json({"error": "Origen no autorizado"}, 403)
         if self.path != "/api/run":
@@ -106,10 +106,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         log(fmt % args)
-
-    @property
-    def headers_in(self):
-        return self.headers
 
 if __name__ == "__main__":
     log("Agente web iniciado en http://127.0.0.1:8765")
