@@ -101,10 +101,15 @@
       const coverage=g.total>0?g.covered/g.total:0;
       const special=["1053","1054","1010"].includes(g.centro)||["1053","1054","1010"].includes(g.destino);
       let reason;
-      if(special && coverage>=0.95 && g.covered>6) reason=reasons[0];
-      else if(g.total<15) reason=reasons[2];
-      else if(g.covered>15) reason=reasons[0];
-      else reason=reasons[1];
+      // Reglas replicadas del proceso Python validado:
+      // 1) Ruta especial con cobertura >=95% y más de 6 TN RECO.
+      // 2) Menos de 15 TN totales: Por consolidación.
+      // 3) Más de 15 TN contempladas en RECO: Falta de Unidad.
+      // 4) En cualquier otro caso: No prioritario.
+      if(special && coverage>=0.95 && g.covered>6) reason="Falta de Unidad";
+      else if(g.total<15) reason="Por consolidación";
+      else if(g.covered>15) reason="Falta de Unidad";
+      else reason="No prioritario";
       for(const r of g.items) r.Motivo=reason;
       summary.push({
         "Centro":g.centro,
