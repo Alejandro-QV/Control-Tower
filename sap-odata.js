@@ -55,6 +55,7 @@
     const sets=getEntitySets(await response.text());
     if(!sets.length) throw new Error('La metadata respondió, pero no se encontraron EntitySet.');
     state.sets=sets;
+    $('kpiEntities').textContent=String(sets.length);
     ['setTTII','setVL','setRECO'].forEach(id=>{
       const select=$(id); const previous=select.value;
       select.innerHTML='<option value="">Seleccionar entidad…</option>'+sets.map(s=>'<option value="'+xmlEscape(s)+'">'+xmlEscape(s)+'</option>').join('');
@@ -144,10 +145,15 @@
     const btn=$('runTTNN'); btn.disabled=true;
     try {
       log('TTNN: consultando entidad de entregas (VL06F)…');
-      const vl=await readEntity($('setVL').value);
+      let vl=await readEntity($('setVL').value);
       log('TTNN: '+vl.length+' filas VL06F. Consultando entidad RECO…');
-      const reco=await readEntity($('setRECO').value);
-      log('TTNN: '+reco.length+' filas RECO. Ejecutando clasificación…');
+      let reco=await readEntity($('setRECO').value);
+      log('TTNN: '+reco.length+' filas RECO. Aplicando mapeo de propiedades y clasificación…');
+      const mapping={doc:$('fieldDoc').value.trim(),weight:$('fieldWeight').value.trim(),center:$('fieldCenter').value.trim(),dest:$('fieldDest').value.trim(),pedido:$('fieldPedido').value.trim()};
+      const missing=[mapping.doc,mapping.weight,mapping.center,mapping.dest,mapping.pedido].filter(x=>!x);
+      if(missing.length) throw new Error('Completa todos los nombres de propiedades para TTNN.');
+      vl=vl.map(r=>({...r,'Documento compras':r[mapping.doc],'Peso total':r[mapping.weight],'Centro':r[mapping.center],'Destinatario mcía.':r[mapping.dest]}));
+      reco=reco.map(r=>({...r,'Pedido':r[mapping.pedido]}));
       const result=classifyTTNN(vl,reco);
       downloadWorkbook(result.sheets,'Reporte_Entregas_Clasificado_'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14)+'.xls');
       log('TTNN: reporte generado. '+vl.length+' filas VL06F, '+reco.length+' filas RECO y '+result.summary.length+' rutas.');
