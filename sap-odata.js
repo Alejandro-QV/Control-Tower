@@ -32,7 +32,7 @@
     a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
   async function request(url) {
-    const response=await fetch(url,{method:'GET',credentials:'include',mode:'cors',headers:{'Accept':'application/json, application/xml;q=0.9, */*;q=0.8','X-Requested-With':'XMLHttpRequest'}});
+    const response=await fetch(url,{method:'GET',credentials:'include',mode:'cors',headers:{'Accept':'application/json, application/xml;q=0.9, */*;q=0.8'}});
     if(!response.ok) {
       const detail=(await response.text()).slice(0,500);
       throw new Error('SAP respondió HTTP '+response.status+'. '+detail);
