@@ -1,21 +1,28 @@
 # Control Tower Web
 
-Interfaz web de Control Tower publicada con GitHub Pages.
+Interfaz web publicada en GitHub Pages:
+https://alejandro-qv.github.io/Control-Tower/
 
 ## Arquitectura
-- `index.html`: panel web.
-- `web_agent.py`: agente local para Windows. Escucha únicamente en `127.0.0.1:8765`.
-- `INICIAR_SERVICIO_WEB.bat`: inicia el agente y abre la web.
-- Los módulos TTII y TTNN siguen ejecutándose localmente, porque automatizan SAP GUI y Excel mediante Windows COM/pywin32.
+- `index.html`: interfaz pública.
+- `web_agent.py`: agente local de Windows; escucha únicamente en `127.0.0.1:8765`.
+- `INICIAR_SERVICIO_WEB.bat`: inicia el agente y abre la interfaz web.
+- Los módulos TTII y TTNN se ejecutan en el equipo de cada usuario porque automatizan SAP GUI mediante Windows COM / SAP GUI Scripting y utilizan Excel local.
 
-## Puesta en marcha
-1. Descarga o actualiza este repositorio en un equipo Windows con SAP GUI y Python configurados.
-2. Ejecuta `INICIAR_SERVICIO_WEB.bat`.
-3. Mantén abierta la ventana del agente local.
-4. Abre `https://alejandro-qv.github.io/Control-Tower/`.
-5. Espera a que el indicador muestre **Agente local conectado** y ejecuta TTII o TTNN.
+## Uso por cada persona
+1. Descargar/clonar el repositorio en su equipo Windows con SAP GUI instalado.
+2. Ejecutar una vez `INICIAR_CONTROL_TOWER.bat` para preparar Python y las dependencias requeridas.
+3. Abrir SAP GUI e iniciar su sesión habitual.
+4. Ejecutar `INICIAR_SERVICIO_WEB.bat`.
+5. Mantener abierta la ventana del agente y utilizar la web pública.
 
-El agente no recibe ni guarda credenciales SAP. La web solo envía la orden para iniciar uno de los dos scripts existentes en el propio equipo.
+## Qué necesita cada usuario
+- Windows.
+- SAP GUI instalado y acceso autorizado al sistema SAP.
+- Preparación local inicial del proyecto (incluye Python y dependencias).
+- El agente local activo mientras ejecuta TTII o TTNN.
 
-## Publicación
-El workflow `.github/workflows/pages.yml` publica `index.html` en GitHub Pages en cada cambio relevante de la rama `main`. En Settings → Pages, selecciona **GitHub Actions** como origen si aún no está configurado.
+## Importante
+GitHub Pages solo publica la interfaz; no ejecuta SAP GUI ni los módulos Python. No existe una forma segura de que una página web controle directamente SAP GUI sin un componente local o sin trasladar la automatización a otra máquina. Con esta arquitectura no se paga un servidor: cada usuario ejecuta el proceso en su propio equipo y con su propia sesión SAP.
+
+El agente no recibe ni almacena credenciales SAP. Solo acepta órdenes para iniciar los módulos permitidos y se enlaza a localhost.
