@@ -528,8 +528,9 @@
       const reco=await readExcel($("recoFile").files[0]);
       log("Aplicando cruce de pedidos y reglas de clasificación…");
       const out=processTTNN(vl,reco);
-      const stamp=new Date().toISOString().replace(/\D/g,"").slice(0,14);
-      download(out.wb,"Reporte_Entregas_Clasificado_"+stamp+".xlsx");
+      const now=new Date(), pad=n=>String(n).padStart(2,"0");
+      const stamp=now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"_"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds());
+      await download(out.wb,"Reporte_Entregas_Clasificado_"+stamp+".xlsx");
       $("ttnnStatus").textContent=out.rows+" filas VL06F · "+out.reco+" registros RECO considerados ("+out.recoUnique+" pedidos distintos) · "+out.valid+" líneas válidas";
       log("TTNN completado. Se generaron 8 hojas en el orden del reporte original.");
     }catch(e){log(e.message,"error");$("ttnnStatus").textContent=e.message;alert(e.message);}
@@ -541,8 +542,9 @@
       log("Leyendo archivo de traslados internos…");
       const rows=await readExcel($("ttiiFile").files[0]);
       const out=processTTII(rows);
-      const stamp=new Date().toISOString().replace(/[-:T]/g,"").slice(0,15);
-      download(out.wb,"Reporte_TTII_FINAL_"+stamp+".xlsx");
+      const inputFile=$("ttiiFile").files[0];
+      const baseName=inputFile.name.replace(/\.[^.]+$/,"");
+      await download(out.wb,baseName+"_FINAL.xlsx");
       $("ttiiStatus").textContent=out.rows+" registros procesados";
       log("TTII completado. Se generaron Cuadro General y Datos TTII con el formato del original.");
     }catch(e){log(e.message,"error");$("ttiiStatus").textContent=e.message;alert(e.message);}
