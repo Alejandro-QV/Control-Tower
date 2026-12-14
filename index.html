@@ -21,7 +21,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:#
 </style></head>
 <body><main class="shell">
 <header class="top"><div class="brand"><div class="mark">CT</div><div><div class="eyebrow">LOGISTICS AUTOMATION SYSTEM</div><h1>CONTROL TOWER</h1><p>SUPPLY CHAIN OPERATIONS</p></div></div><div id="connection" class="connection"><span class="dot"></span><span id="connectionText">Verificando servicio local…</span></div></header>
-<section class="hero"><h2>Centro de control operativo</h2><p>Accede a los procesos de traslados internos y nacionales desde una sola interfaz. La ejecución se realiza de forma segura en tu equipo Windows mediante el agente local.</p></section>
+<section class="hero"><h2>Centro de control operativo</h2><p>Entra desde cualquier navegador. Para ejecutar TTII o TTNN, conecta esta página con el agente de tu propio equipo Windows, donde debe estar abierto SAP GUI.</p></section>
 <div class="section-head"><h3>MÓDULOS DE AUTOMATIZACIÓN</h3><span>SELECCIONA UN PROCESO</span></div>
 <section class="grid">
 <article class="module" style="--accent:var(--green);--glow:var(--green)"><div class="module-head"><span class="num">01 / OPERACIONES</span><span class="tag">TTII</span></div><h4>Reporte TTII</h4><div class="subtitle">TRASLADOS INTERNOS</div><p>Automatización y generación del reporte de traslados internos a través de SAP.</p><div class="state"><i id="dotTTII"></i><span id="statusTTII">Agente local no conectado</span></div><button class="run" id="runTTII" disabled onclick="runModule('TTII')">EJECUTAR MÓDULO <span>→</span></button></article>
@@ -29,8 +29,8 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:#
 </section>
 <section class="kpis"><div class="kpi"><label>AGENTE LOCAL</label><strong id="kpiAgent">Desconectado</strong></div><div class="kpi"><label>PROCESOS ACTIVOS</label><strong id="kpiActive">0</strong></div><div class="kpi"><label>ÚLTIMA VERIFICACIÓN</label><strong id="kpiTime">--:--:--</strong></div></section>
 <div id="notice" class="notice"></div>
-<section class="lower"><div class="panel"><h3>REGISTRO DE ACTIVIDAD LOCAL</h3><div id="logs" class="log">Esperando conexión con el agente de Control Tower…</div></div><div class="panel guide"><h3>CONEXIÓN DEL EQUIPO</h3><ol><li>Descarga o actualiza el repositorio en tu PC.</li><li>Ejecuta <code>INICIAR_SERVICIO_WEB.bat</code>.</li><li>Deja el agente activo mientras utilizas esta página.</li><li>Cuando el indicador esté conectado, podrás iniciar TTII o TTNN.</li></ol><p>La página web no almacena tus archivos Excel ni credenciales SAP. Los módulos continúan ejecutándose en tu equipo.</p></div></section>
-<footer><span>CONTROL TOWER · GAQV</span><span>WEB CONSOLE · BUILD 1.0</span></footer>
+<section class="lower"><div class="panel"><h3>REGISTRO DE ACTIVIDAD LOCAL</h3><div id="logs" class="log">Esperando conexión con el agente de Control Tower…</div></div><div class="panel guide"><h3>CONEXIÓN DE TU EQUIPO CON SAP</h3><ol><li>En tu PC Windows, descarga el proyecto Control Tower y realiza la preparación inicial con <code>INICIAR_CONTROL_TOWER.bat</code> (Python y dependencias).</li><li>Abre SAP GUI e inicia tu sesión habitual.</li><li>Ejecuta <code>INICIAR_SERVICIO_WEB.bat</code> desde la carpeta del proyecto.</li><li>Permite el acceso a la red local si el navegador lo solicita y deja abierto el agente.</li><li>Cuando aparezca «Agente local conectado», ejecuta TTII o TTNN.</li></ol><p><strong>Importante:</strong> GitHub Pages solo aloja esta interfaz. Los módulos y la automatización de SAP GUI se ejecutan en tu PC. Cada persona debe preparar su propio equipo una sola vez; no se necesita un servidor de pago.</p></div></section>
+<footer><span>CONTROL TOWER · GAQV</span><span>WEB CONSOLE · BUILD 1.1</span></footer>
 </main>
 <script>
 const API='http://127.0.0.1:8765';
