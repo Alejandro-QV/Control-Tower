@@ -23,10 +23,10 @@ body{position:relative;isolation:isolate;margin:0;min-height:100vh;color:var(--t
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(115,166,214,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(115,166,214,.075) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
 body:after{content:none}
 button,input{font:inherit}
-.network-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+.network-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.98;mix-blend-mode:screen}
 .shell{position:relative;z-index:1}
-@media(max-width:700px){.network-bg{opacity:.48}}
-@media(prefers-reduced-motion:reduce){.network-bg{opacity:.32}}
+@media(max-width:700px){.network-bg{opacity:.82}}
+@media(prefers-reduced-motion:reduce){.network-bg{opacity:.68}}
 .shell{width:100%;max-width:1920px;min-height:100vh;margin:0 auto;padding:clamp(22px,2.4vw,42px) clamp(22px,3vw,56px) 24px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
@@ -700,7 +700,7 @@ body:after{
   if(document.hidden){raf=0;return}
   const dt=Math.min((time-last||16)/16.67,2);last=time;
   ctx.clearRect(0,0,width,height);
-  const reach=mobile()?112:158;
+  const reach=mobile()?132:184;
   for(let i=0;i<nodes.length;i++){
    const a=nodes[i];
    if(!reduced){
@@ -716,21 +716,21 @@ body:after{
    for(let j=i+1;j<nodes.length;j++){
     const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
     if(d<reach){
-     const alpha=(1-d/reach)*.24;
+     const alpha=(1-d/reach)*.48;
      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-     ctx.strokeStyle="rgba(83,183,226,"+alpha+")";ctx.lineWidth=.65;ctx.stroke();
+     ctx.strokeStyle="rgba(91,205,245,"+alpha+")";ctx.lineWidth=.9;ctx.stroke();
      // Pequeño impulso que recorre algunas conexiones.
      const phase=((time*.00012+a.phase*.09+j*.137)%1);
      if((i+j)%5===0&&phase<1){
       const px=a.x+dx*phase,py=a.y+dy*phase;
       ctx.beginPath();ctx.arc(px,py,1.25,0,Math.PI*2);
-      ctx.fillStyle="rgba(185,255,236,"+(alpha*2.8)+")";ctx.fill();
+      ctx.fillStyle="rgba(205,255,248,"+(alpha*3.2)+")";ctx.fill();
      }
     }
    }
    const radius=a.r*(.85+glow*.3);
    ctx.beginPath();ctx.arc(a.x,a.y,radius,0,Math.PI*2);
-   ctx.fillStyle="rgba(112,216,239,"+(.45+glow*.4)+")";ctx.shadowColor="#49bfff";ctx.shadowBlur=7+glow*5;ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle="rgba(132,231,255,"+(.72+glow*.28)+")";ctx.shadowColor="#39bfff";ctx.shadowBlur=11+glow*8;ctx.fill();ctx.shadowBlur=0;
   }
   raf=requestAnimationFrame(draw);
  }
