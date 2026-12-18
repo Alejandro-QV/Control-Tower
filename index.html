@@ -644,6 +644,21 @@ body:after{
   #moduleWorkspace>.grid>.module.active{padding:22px 17px!important;border-radius:20px!important}
 }
 
+/* Movimiento más visible para los módulos principales */
+.pick-card,.pick-card+.pick-card{
+  animation:moduleCardFloat 4.8s ease-in-out infinite!important;
+  will-change:transform;
+}
+.pick-card:nth-child(2){animation-delay:-2.4s!important}
+@keyframes moduleCardFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-16px,0)}
+}
+.pick-card:hover,.pick-card+.pick-card:hover{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .pick-card,.pick-card+.pick-card{animation:none!important;will-change:auto}
+}
+
 </style>
 </head>
 <body>
