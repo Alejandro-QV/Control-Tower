@@ -296,6 +296,65 @@ body:before{opacity:.12;background-size:72px 72px}
  #moduleWorkspace .btn{width:100%;min-width:0}
 }
 
+
+/* Equilibrio visual: tarjetas con profundidad, no cajas planas ni bloques vacíos */
+.module-picker{gap:20px;border:0}
+.pick-card,.pick-card+.pick-card{
+ position:relative;min-height:285px;padding:28px 30px 26px;
+ border:1px solid rgba(111,157,202,.22);border-radius:16px;
+ background:linear-gradient(145deg,rgba(22,46,72,.94),rgba(12,27,45,.96) 72%);
+ box-shadow:0 16px 38px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035);
+}
+.pick-card+.pick-card{border-left:1px solid rgba(111,157,202,.22)}
+.pick-card:before{display:block;content:"";position:absolute;left:22px;right:22px;top:0;height:2px;background:linear-gradient(90deg,#4daeff,#56d4df,transparent 88%);opacity:.9}
+.pick-card:after{display:block;content:"";position:absolute;right:-55px;bottom:-105px;width:210px;height:210px;border:1px solid rgba(86,212,223,.13);border-radius:50%;box-shadow:0 0 0 16px rgba(86,212,223,.025),0 0 0 34px rgba(86,212,223,.018);pointer-events:none}
+.pick-card:hover,.pick-card+.pick-card:hover{transform:translateY(-4px);border-color:rgba(86,178,255,.48);background:linear-gradient(145deg,rgba(25,55,85,.98),rgba(13,30,49,.98));box-shadow:0 22px 48px rgba(0,0,0,.27),0 0 25px rgba(48,145,213,.08)}
+.pick-icon{width:43px;height:43px;border:1px solid rgba(91,174,245,.25);border-radius:12px;background:rgba(69,160,235,.12);font-size:22px}
+.pick-card .pick-code{margin-top:22px}
+.pick-card strong{max-width:68%;font-size:clamp(22px,2.2vw,28px)}
+.pick-card .pick-desc{max-width:420px;font-size:12px}
+.pick-visual{right:18px;top:38px;width:150px;height:120px;opacity:.72}
+.pick-meta{gap:8px}
+.pick-meta span{padding:5px 8px;border:1px solid rgba(124,172,215,.16);border-radius:6px;background:rgba(4,15,28,.28);font-size:8px}
+.pick-meta span+span:before{content:none}
+.pick-action{padding-top:19px}
+#moduleWorkspace>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border:0}
+#moduleWorkspace .module{
+ position:relative;overflow:hidden;padding:26px 25px 24px;
+ border:1px solid rgba(111,157,202,.2);border-radius:15px;
+ background:linear-gradient(150deg,rgba(20,42,66,.95),rgba(11,25,42,.97));
+ box-shadow:0 15px 34px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.025)
+}
+#moduleWorkspace .module:before{display:block;left:20px;right:20px}
+#moduleWorkspace .module:after{display:block;right:-60px;top:90px;opacity:.55}
+#moduleWorkspace .module:hover{transform:translateY(-2px);border-color:rgba(86,178,255,.38)}
+#moduleWorkspace .module-head{justify-content:space-between}
+#moduleWorkspace .module-icon{width:40px;height:40px;border:1px solid rgba(91,174,245,.23);border-radius:12px;background:rgba(69,160,235,.12);font-size:21px}
+#moduleWorkspace .module-badge{padding:6px 9px;border:1px solid rgba(148,173,205,.15);border-radius:7px;background:rgba(5,16,29,.3)}
+#moduleWorkspace .filebox{
+ margin:15px 0 0;padding:13px 14px;border:1px dashed rgba(116,156,199,.32);
+ border-radius:10px;background:rgba(5,16,29,.32)
+}
+#moduleWorkspace .filebox:focus-within,#moduleWorkspace .filebox:hover{border-color:rgba(86,178,255,.62);background:rgba(22,55,86,.25)}
+#moduleWorkspace .btn{width:100%;min-width:0;border-radius:9px}
+#moduleWorkspace>.lower{grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:18px}
+#moduleWorkspace .panel{padding:18px 19px;border:1px solid rgba(111,157,202,.17);border-radius:13px;background:linear-gradient(145deg,rgba(15,32,51,.85),rgba(10,23,38,.9))}
+#moduleWorkspace .panel:before{display:block}
+#moduleWorkspace .panel-title{border-bottom:1px solid rgba(148,173,205,.12)}
+#moduleWorkspace .log{border:1px solid rgba(130,160,195,.12);border-radius:8px;background:#091422}
+#moduleWorkspace .privacy{padding:18px 19px}
+@media(max-width:900px){
+ #moduleWorkspace>.grid{grid-template-columns:1fr}
+ #moduleWorkspace>.lower{grid-template-columns:1fr}
+ .pick-card,.pick-card+.pick-card{padding:25px 22px}
+}
+@media(max-width:600px){
+ .pick-card,.pick-card+.pick-card{min-height:250px;padding:22px 18px}
+ .pick-visual{width:105px;height:85px;right:10px;top:20px}
+ .pick-card strong{max-width:72%;font-size:22px}
+ #moduleWorkspace .module{padding:22px 17px}
+}
+
 </style>
 </head>
 <body>
@@ -325,12 +384,6 @@ body:before{opacity:.12;background-size:72px 72px}
 <section class="hero">
  <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2><span>Automatizador de Reportes de Traslados</span></h2><p>Centraliza y agiliza la generación de reportes de traslados internos y nacionales a partir de tus archivos SAP.</p></div>
  <aside class="hero-side"><svg class="route" viewBox="0 0 104 70" aria-hidden="true"><path d="M8 54 L31 38 L48 45 L73 18 L96 27 M31 38 L35 12 L62 8 M48 45 L66 61 L92 51"/><circle cx="8" cy="54" r="3"/><circle cx="31" cy="38" r="3"/><circle cx="48" cy="45" r="3"/><circle cx="73" cy="18" r="3"/><circle cx="96" cy="27" r="3"/><circle cx="35" cy="12" r="2.5"/><circle cx="62" cy="8" r="2.5"/><circle cx="66" cy="61" r="2.5"/><circle cx="92" cy="51" r="2.5"/></svg><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
-</section>
-<section class="visual-flow" aria-label="Flujo de procesamiento">
- <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4v6m10-6v6M5 13h14v7H5zM9 16h6"/></svg></span><div><b>CARGA DE ARCHIVOS</b><small>Entradas SAP en Excel</small></div></div>
- <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><div><b>VALIDACIÓN</b><small>Lectura y consistencia</small></div></div>
- <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="19" r="2"/></svg></span><div><b>PROCESAMIENTO</b><small>Reglas operativas</small></div></div>
- <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v4h14v-4"/></svg></span><div><b>EXPORTACIÓN</b><small>Reporte listo para usar</small></div></div>
 </section>
 <div id="modulePicker">
  <div class="section-head"><h3>SELECCIONA UN MÓDULO</h3><span>Elige el proceso que deseas ejecutar</span></div>
