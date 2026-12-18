@@ -48,14 +48,19 @@ button,input{font:inherit}
 .hero h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.2px;line-height:1.13;margin:12px 0 10px;font-weight:820}
 .hero h2 span{color:#70bdff}
 .hero p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
-.hero-process{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap;margin-top:21px;padding:15px 17px;border:1px solid rgba(204,255,0,.22);border-radius:16px;background:linear-gradient(115deg,#10110b 0%,#0c0c0c 58%,#080a06 100%);box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.12)}
+.hero-process{display:flex;flex-direction:column;gap:14px;margin-top:21px;padding:16px 18px;border:1px solid rgba(204,255,0,.22);border-radius:16px;background:linear-gradient(115deg,#10110b 0%,#0c0c0c 58%,#080a06 100%);box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.12)}
+.process-flow{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);flex-wrap:wrap}
+.process-status{display:flex;align-items:center;gap:9px;padding-top:11px;border-top:1px solid rgba(204,255,0,.14);color:var(--muted);font-size:9px;letter-spacing:.8px}
+.process-status strong{color:var(--text);font-size:9px;letter-spacing:.8px}
+.status-pulse{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#ccff00;box-shadow:0 0 10px rgba(204,255,0,.65)}
+.status-value{margin-left:auto;color:#ccff00;font:700 12px "JetBrains Mono",monospace}
 .process-step{display:grid;grid-template-columns:26px auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;min-width:0}
 .process-index{grid-row:1/3;display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(204,255,0,.10);border:1px solid rgba(204,255,0,.28);color:#ccff00;font:700 9px 'JetBrains Mono',monospace}
 .process-step strong{color:var(--text);font-size:10px;letter-spacing:.65px;white-space:nowrap}
 .process-step small{color:var(--muted);font-size:10px;white-space:nowrap;margin-top:2px}
 .process-arrow{color:#ccff00;font-size:20px;font-weight:500;line-height:1;text-shadow:0 0 12px rgba(204,255,0,.32)}
-@media(max-width:900px){.hero{align-items:stretch}.hero-process{gap:10px}.process-step{flex:1 1 125px}.process-arrow{display:none}}
-@media(max-width:600px){.hero-process{display:grid;grid-template-columns:1fr 1fr;gap:13px}.process-step{flex:initial}.process-step strong{font-size:9px}.process-step small{font-size:9px}}
+@media(max-width:900px){.hero{align-items:stretch}.process-flow{gap:10px}.process-step{flex:1 1 125px}.process-arrow{display:none}}
+@media(max-width:600px){.process-flow{display:grid;grid-template-columns:1fr 1fr;gap:13px}.process-step{flex:initial}.process-step strong{font-size:9px}.process-step small{font-size:9px}}
 .hero-side{position:relative;isolation:isolate;overflow:hidden;min-width:235px;min-height:112px;padding:17px 19px;border:1px solid rgba(89,169,226,.25);border-radius:15px;background:linear-gradient(135deg,rgba(21,48,75,.88),rgba(14,26,43,.78));box-shadow:inset 0 1px rgba(255,255,255,.035),0 14px 35px rgba(0,0,0,.13)}
 .hero-side:after{content:"";position:absolute;z-index:-1;width:135px;height:135px;right:-30px;bottom:-76px;border:1px solid rgba(86,212,223,.28);border-radius:50%;box-shadow:0 0 0 13px rgba(86,212,223,.035),0 0 0 28px rgba(86,212,223,.025)}
 .hero-side .route{position:absolute;right:12px;top:8px;width:104px;height:70px;opacity:.82;overflow:visible}
@@ -636,13 +641,14 @@ body:after{
 </header>
 <section class="hero">
  <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2><span>Generador Reporte TTNN &amp; TTII</span></h2><div class="hero-process" aria-label="Flujo del proceso">
-  <div class="process-step"><span class="process-index">01</span><strong>CARGA</strong><small>Archivos Excel</small></div>
-  <span class="process-arrow" aria-hidden="true">→</span>
-  <div class="process-step"><span class="process-index">02</span><strong>PROCESAMIENTO</strong><small>TTNN &amp; TTII</small></div>
-  <span class="process-arrow" aria-hidden="true">→</span>
-  <div class="process-step"><span class="process-index">03</span><strong>RESULTADOS</strong><small>Toneladas pendientes</small></div>
-  <span class="process-arrow" aria-hidden="true">→</span>
-  <div class="process-step"><span class="process-index">04</span><strong>GESTIÓN</strong><small>Por origen y destino</small></div>
+  <div class="process-flow">
+   <div class="process-step"><span class="process-index">01</span><strong>CARGA</strong><small>Archivos Excel</small></div>
+   <span class="process-arrow" aria-hidden="true">→</span>
+   <div class="process-step"><span class="process-index">02</span><strong>PROCESAMIENTO</strong><small>Lógica de motivos</small></div>
+   <span class="process-arrow" aria-hidden="true">→</span>
+   <div class="process-step"><span class="process-index">03</span><strong>RESULTADOS</strong><small>Toneladas pendientes · planificación</small></div>
+  </div>
+  <div class="process-status"><span class="status-pulse"></span><strong>REPORTE DE TTNN CLASIFICADO</strong><span class="status-value">100%</span></div>
  </div></div>
  <aside class="hero-side"><svg class="route" viewBox="0 0 104 70" aria-hidden="true"><path d="M8 54 L31 38 L48 45 L73 18 L96 27 M31 38 L35 12 L62 8 M48 45 L66 61 L92 51"/><circle cx="8" cy="54" r="3"/><circle cx="31" cy="38" r="3"/><circle cx="48" cy="45" r="3"/><circle cx="73" cy="18" r="3"/><circle cx="96" cy="27" r="3"/><circle cx="35" cy="12" r="2.5"/><circle cx="62" cy="8" r="2.5"/><circle cx="66" cy="61" r="2.5"/><circle cx="92" cy="51" r="2.5"/></svg><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
 </section>
