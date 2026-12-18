@@ -156,6 +156,52 @@ button,input{font:inherit}
 @keyframes routeGlow{0%,100%{opacity:.58}50%{opacity:1}}
 .hero-side .route circle{animation:routeGlow 3.5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Capa visual del dashboard */
+.hero{align-items:center;min-height:245px;padding:42px 0 32px}
+.hero-copy{max-width:820px}
+.hero h2{font-size:clamp(30px,4.2vw,48px);max-width:850px}
+.hero p{font-size:14px;max-width:720px}
+.hero-side{min-width:310px;min-height:150px;padding:22px 24px}
+.hero-side .route{width:145px;height:98px;right:14px;top:16px}
+.visual-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:4px 0 30px;padding:17px 20px;border:1px solid rgba(113,169,219,.17);border-radius:16px;background:linear-gradient(105deg,rgba(15,34,55,.88),rgba(10,25,42,.76));box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.flow-step{position:relative;display:flex;align-items:center;gap:12px;padding:5px 20px 5px 8px;min-width:0}
+.flow-step:not(:last-child):after{content:"";position:absolute;right:0;top:50%;width:30px;height:1px;background:linear-gradient(90deg,rgba(80,175,235,.5),rgba(80,175,235,.08))}
+.flow-symbol{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(84,178,239,.25);border-radius:13px;background:linear-gradient(145deg,rgba(48,132,196,.2),rgba(49,192,196,.07));color:#82d8f3}
+.flow-symbol svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flow-step b{display:block;color:#dcecff;font-size:10px;letter-spacing:.9px}
+.flow-step small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+.module-picker{gap:22px}
+.pick-card{min-height:285px;padding:28px 30px}
+.pick-visual{position:absolute;right:22px;top:24px;width:170px;height:125px;display:grid;place-items:center;color:#64c7ee;opacity:.95;pointer-events:none}
+.pick-visual svg{width:100%;height:100%;overflow:visible}
+.pick-visual .glow{filter:drop-shadow(0 0 12px rgba(73,168,255,.4))}
+.pick-card[data-open-module="ttnn"] .pick-visual{color:#5bd7ce}
+.pick-card .pick-icon{width:46px;height:46px}
+.pick-card .pick-code{margin-top:25px}
+.pick-card strong{font-size:24px;max-width:60%}
+.pick-card .pick-desc{max-width:440px;font-size:13px}
+.pick-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.pick-meta span{padding:5px 9px;border:1px solid rgba(124,172,215,.16);border-radius:7px;background:rgba(4,15,28,.28);color:#a9c4df;font-size:9px;font-weight:750;letter-spacing:.5px}
+.pick-action{padding-top:22px}
+.pick-card:after{width:220px;height:220px;right:-65px;bottom:-130px}
+.module{background:linear-gradient(125deg,rgba(20,42,67,.98),rgba(12,27,45,.98))}
+.filebox{background:linear-gradient(135deg,rgba(5,16,29,.6),rgba(19,43,67,.38))}
+@media(max-width:900px){
+ .hero{min-height:0}.hero-side{min-width:0;width:100%}
+ .visual-flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13px}
+ .flow-step:nth-child(2):after{display:none}
+ .pick-visual{width:130px;height:105px;right:15px;top:25px}
+}
+@media(max-width:600px){
+ .hero{padding:27px 0 20px}.hero h2{font-size:29px}
+ .visual-flow{grid-template-columns:1fr;padding:13px}
+ .flow-step{padding:7px 4px}.flow-step:after{display:none!important}
+ .pick-card{min-height:245px;padding:22px}
+ .pick-visual{width:105px;height:85px;right:12px;top:22px;opacity:.7}
+ .pick-card strong{font-size:21px;max-width:72%}
+}
+
 </style>
 </head>
 <body>
@@ -186,11 +232,21 @@ button,input{font:inherit}
  <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2><span>Automatizador de Reportes de Traslados</span></h2><p>Centraliza y agiliza la generación de reportes de traslados internos y nacionales a partir de tus archivos SAP.</p></div>
  <aside class="hero-side"><svg class="route" viewBox="0 0 104 70" aria-hidden="true"><path d="M8 54 L31 38 L48 45 L73 18 L96 27 M31 38 L35 12 L62 8 M48 45 L66 61 L92 51"/><circle cx="8" cy="54" r="3"/><circle cx="31" cy="38" r="3"/><circle cx="48" cy="45" r="3"/><circle cx="73" cy="18" r="3"/><circle cx="96" cy="27" r="3"/><circle cx="35" cy="12" r="2.5"/><circle cx="62" cy="8" r="2.5"/><circle cx="66" cy="61" r="2.5"/><circle cx="92" cy="51" r="2.5"/></svg><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
 </section>
+<section class="visual-flow" aria-label="Flujo de procesamiento">
+ <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4v6m10-6v6M5 13h14v7H5zM9 16h6"/></svg></span><div><b>CARGA DE ARCHIVOS</b><small>Entradas SAP en Excel</small></div></div>
+ <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><div><b>VALIDACIÓN</b><small>Lectura y consistencia</small></div></div>
+ <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="19" r="2"/></svg></span><div><b>PROCESAMIENTO</b><small>Reglas operativas</small></div></div>
+ <div class="flow-step"><span class="flow-symbol"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v4h14v-4"/></svg></span><div><b>EXPORTACIÓN</b><small>Reporte listo para usar</small></div></div>
+</section>
 <div id="modulePicker">
  <div class="section-head"><h3>SELECCIONA UN MÓDULO</h3><span>Elige el proceso que deseas ejecutar</span></div>
  <section class="module-picker">
-  <button class="pick-card" type="button" data-open-module="ttii"><span class="pick-icon">↗</span><span class="pick-code">MÓDULO 01 · TTII</span><strong>Traslados internos</strong><span class="pick-desc">Genera el reporte de movimientos internos a partir de un archivo Excel.</span><span class="pick-action">ABRIR MÓDULO</span></button>
-  <button class="pick-card" type="button" data-open-module="ttnn"><span class="pick-icon">⇄</span><span class="pick-code">MÓDULO 02 · TTNN</span><strong>Entregas pendientes</strong><span class="pick-desc">Cruza los archivos VL06F y RECO para clasificar las entregas pendientes.</span><span class="pick-action">ABRIR MÓDULO</span></button>
+  <button class="pick-card" type="button" data-open-module="ttii">
+   <span class="pick-visual" aria-hidden="true"><svg viewBox="0 0 180 130"><defs><linearGradient id="ttiiGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64c7ff" stop-opacity=".32"/><stop offset="1" stop-color="#56d4df" stop-opacity=".04"/></linearGradient></defs><circle cx="92" cy="63" r="48" fill="url(#ttiiGlow)" stroke="currentColor" stroke-opacity=".25"/><circle cx="92" cy="63" r="34" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="3 6"/><g class="glow" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M37 84h108M47 84V48h31v36M83 84V36h48v48"/><path d="M56 58h13M56 68h13M92 48h30M92 59h30M92 70h20"/><path d="M39 93h105"/></g><circle cx="47" cy="48" r="4" fill="currentColor"/><circle cx="131" cy="36" r="4" fill="currentColor"/><circle cx="145" cy="84" r="4" fill="currentColor"/></svg></span>
+   <span class="pick-icon">↗</span><span class="pick-code">MÓDULO 01 · TTII</span><strong>Traslados internos</strong><span class="pick-desc">Organiza movimientos internos y consolida la información por Centro y Destino.</span><span class="pick-meta"><span>1 ARCHIVO EXCEL</span><span>CUADRO GENERAL</span></span><span class="pick-action">ABRIR MÓDULO</span></button>
+  <button class="pick-card" type="button" data-open-module="ttnn">
+   <span class="pick-visual" aria-hidden="true"><svg viewBox="0 0 180 130"><defs><linearGradient id="ttnnGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5bd7ce" stop-opacity=".3"/><stop offset="1" stop-color="#49a8ff" stop-opacity=".04"/></linearGradient></defs><circle cx="92" cy="63" r="48" fill="url(#ttnnGlow)" stroke="currentColor" stroke-opacity=".25"/><g class="glow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 46h38l17 18h39M43 84h38l17-18h39"/><path d="m70 38 10 8-10 8M70 76l10 8-10 8M126 56l11 8-11 8"/></g><g fill="currentColor"><circle cx="43" cy="46" r="5"/><circle cx="43" cy="84" r="5"/><circle cx="137" cy="64" r="5"/><circle cx="98" cy="64" r="4"/></g></svg></span>
+   <span class="pick-icon">⇄</span><span class="pick-code">MÓDULO 02 · TTNN</span><strong>Entregas pendientes</strong><span class="pick-desc">Concilia VL06F y RECO, cruza pedidos y clasifica pendientes según reglas operativas.</span><span class="pick-meta"><span>2 ARCHIVOS EXCEL</span><span>CRUCE VL06F + RECO</span></span><span class="pick-action">ABRIR MÓDULO</span></button>
  </section>
 </div>
 <div id="moduleWorkspace" class="module-workspace" hidden>
