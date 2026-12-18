@@ -555,6 +555,34 @@ body:after{
 .terminal-prompt{color:var(--lime);font-weight:700}
 @media(max-width:600px){.terminal-meta{font-size:6px}.terminal-progress{padding:11px}}
 
+
+/* El módulo activo ocupa toda la fila; no debe quedarse encajado en la primera columna */
+#moduleWorkspace>.grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  justify-content:stretch!important;
+}
+#moduleWorkspace>.grid>.module.active{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+}
+#moduleWorkspace .module .filebox{
+  display:block;
+  width:100%;
+  min-width:0;
+}
+#moduleWorkspace .module .filebox label,
+#moduleWorkspace .module .filebox input,
+#moduleWorkspace .module .filebox .filename{
+  display:block;
+  width:100%;
+}
+#moduleWorkspace .module .filebox .filename{margin-top:9px}
+#moduleWorkspace .module .btn{width:100%;max-width:none}
+
 </style>
 </head>
 <body>
