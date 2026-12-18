@@ -23,12 +23,10 @@ body{position:relative;isolation:isolate;margin:0;min-height:100vh;color:var(--t
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(115,166,214,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(115,166,214,.075) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
 body:after{content:none}
 button,input{font:inherit}
-.network-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.34}
-.network-lines{stroke-dasharray:5 9;animation:networkFlow 34s linear infinite}
-.network-nodes circle{filter:drop-shadow(0 0 5px rgba(73,168,255,.75))}
-@keyframes networkFlow{to{stroke-dashoffset:-280}}
-@media(max-width:700px){.network-bg{opacity:.2}}
-@media(prefers-reduced-motion:reduce){.network-lines{animation:none}}
+.network-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+.shell{position:relative;z-index:1}
+@media(max-width:700px){.network-bg{opacity:.48}}
+@media(prefers-reduced-motion:reduce){.network-bg{opacity:.32}}
 .shell{width:100%;max-width:1920px;min-height:100vh;margin:0 auto;padding:clamp(22px,2.4vw,42px) clamp(22px,3vw,56px) 24px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
@@ -621,24 +619,7 @@ body:after{
 </style>
 </head>
 <body>
-<svg class="network-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs>
-  <radialGradient id="networkFade"><stop offset="0" stop-color="#56d4df" stop-opacity=".95"/><stop offset="1" stop-color="#49a8ff" stop-opacity=".35"/></radialGradient>
- </defs>
- <g class="network-lines" fill="none" stroke="#55bde5" stroke-width="1">
-  <path d="M-40 160 L130 95 L270 185 L420 112 L575 205 L735 125 L890 205 L1040 112 L1200 190 L1480 95"/>
-  <path d="M-30 430 L125 345 L285 455 L440 350 L590 465 L755 365 L915 470 L1070 350 L1230 455 L1470 350"/>
-  <path d="M-25 735 L145 630 L300 750 L460 640 L615 760 L780 650 L940 755 L1100 640 L1260 755 L1470 650"/>
-  <path d="M130 95 L125 345 L145 630 M270 185 L285 455 L300 750 M420 112 L440 350 L460 640 M575 205 L590 465 L615 760 M735 125 L755 365 L780 650 M890 205 L915 470 L940 755 M1040 112 L1070 350 L1100 640 M1200 190 L1230 455 L1260 755"/>
-  <path d="M-40 160 L125 345 L270 185 L440 350 L575 205 L755 365 L890 205 L1070 350 L1200 190 L1470 350" opacity=".55"/>
-  <path d="M-30 430 L145 630 L285 455 L460 640 L590 465 L780 650 L915 470 L1100 640 L1230 455 L1470 650" opacity=".55"/>
- </g>
- <g class="network-nodes" fill="url(#networkFade)">
-  <circle cx="130" cy="95" r="4"/><circle cx="270" cy="185" r="5"/><circle cx="420" cy="112" r="3.5"/><circle cx="575" cy="205" r="5"/><circle cx="735" cy="125" r="4"/><circle cx="890" cy="205" r="5"/><circle cx="1040" cy="112" r="3.5"/><circle cx="1200" cy="190" r="5"/>
-  <circle cx="125" cy="345" r="5"/><circle cx="285" cy="455" r="4"/><circle cx="440" cy="350" r="5"/><circle cx="590" cy="465" r="3.5"/><circle cx="755" cy="365" r="5"/><circle cx="915" cy="470" r="4"/><circle cx="1070" cy="350" r="5"/><circle cx="1230" cy="455" r="4"/>
-  <circle cx="145" cy="630" r="4"/><circle cx="300" cy="750" r="5"/><circle cx="460" cy="640" r="3.5"/><circle cx="615" cy="760" r="5"/><circle cx="780" cy="650" r="4"/><circle cx="940" cy="755" r="5"/><circle cx="1100" cy="640" r="3.5"/><circle cx="1260" cy="755" r="5"/>
- </g>
-</svg>
+<canvas class="network-bg" id="neuralNetworkCanvas" aria-hidden="true"></canvas>
 <main class="shell">
 <header class="top">
  <div class="brand"><div class="mark" aria-label="CT">CT</div><div><div class="eyebrow">LOGISTICS AUTOMATION SYSTEM</div><h1>CONTROL TOWER</h1><p>SUPPLY CHAIN OPERATIONS</p></div></div>
@@ -695,6 +676,72 @@ body:after{
 <footer class="footer"><span>CONTROL TOWER · GAQV</span><span>LOGISTICS OPERATIONS PLATFORM · BUILD 3.0</span></footer>
 </main>
 <script>
+/* Red neuronal ambiental: nodos dinámicos, conexiones y señales luminosas */
+(()=>{
+ const canvas=document.getElementById("neuralNetworkCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d",{alpha:true});
+ if(!ctx)return;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const mobile=()=>window.innerWidth<700;
+ let width=0,height=0,dpr=1,nodes=[],raf=0,last=0;
+ const pointer={x:-1000,y:-1000,active:false};
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  width=window.innerWidth;height=window.innerHeight;
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  canvas.style.width=width+"px";canvas.style.height=height+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.max(28,Math.min(mobile()?42:88,Math.round(width*height/(mobile()?23000:16500))));
+  nodes=Array.from({length:count},(_,i)=>({x:rand(0,width),y:rand(0,height),vx:rand(-.19,.19),vy:rand(-.16,.16),r:rand(1.1,2.2),phase:rand(0,Math.PI*2),pulse:rand(0,Math.PI*2)}));
+ }
+ function draw(time){
+  if(document.hidden){raf=0;return}
+  const dt=Math.min((time-last||16)/16.67,2);last=time;
+  ctx.clearRect(0,0,width,height);
+  const reach=mobile()?112:158;
+  for(let i=0;i<nodes.length;i++){
+   const a=nodes[i];
+   if(!reduced){
+    a.x+=a.vx*dt;a.y+=a.vy*dt;
+    if(a.x<-12)a.x=width+12;if(a.x>width+12)a.x=-12;
+    if(a.y<-12)a.y=height+12;if(a.y>height+12)a.y=-12;
+   }
+   if(pointer.active&&!reduced){
+    const dx=a.x-pointer.x,dy=a.y-pointer.y,dist=Math.hypot(dx,dy);
+    if(dist<135&&dist>0){a.vx+=dx/dist*.0018;a.vy+=dy/dist*.0018}
+   }
+   const glow=.55+.45*Math.sin(time*.0012+a.pulse);
+   for(let j=i+1;j<nodes.length;j++){
+    const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+    if(d<reach){
+     const alpha=(1-d/reach)*.24;
+     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+     ctx.strokeStyle="rgba(83,183,226,"+alpha+")";ctx.lineWidth=.65;ctx.stroke();
+     // Pequeño impulso que recorre algunas conexiones.
+     const phase=((time*.00012+a.phase*.09+j*.137)%1);
+     if((i+j)%5===0&&phase<1){
+      const px=a.x+dx*phase,py=a.y+dy*phase;
+      ctx.beginPath();ctx.arc(px,py,1.25,0,Math.PI*2);
+      ctx.fillStyle="rgba(185,255,236,"+(alpha*2.8)+")";ctx.fill();
+     }
+    }
+   }
+   const radius=a.r*(.85+glow*.3);
+   ctx.beginPath();ctx.arc(a.x,a.y,radius,0,Math.PI*2);
+   ctx.fillStyle="rgba(112,216,239,"+(.45+glow*.4)+")";ctx.shadowColor="#49bfff";ctx.shadowBlur=7+glow*5;ctx.fill();ctx.shadowBlur=0;
+  }
+  raf=requestAnimationFrame(draw);
+ }
+ function start(){if(!raf){last=0;raf=requestAnimationFrame(draw)}}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ window.addEventListener("resize",resize,{passive:true});
+ window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true},{passive:true});
+ window.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});
+ document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+ resize();start();
+})();
 document.addEventListener("DOMContentLoaded",()=>{
  const picker=document.getElementById("modulePicker");
  const workspace=document.getElementById("moduleWorkspace");
