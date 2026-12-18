@@ -535,6 +535,26 @@ body:after{
 }
 @media(prefers-reduced-motion:reduce){.hero-side,.dot{animation:none!important}}
 
+ 
+/* Consola CLI: seguimiento visual del avance real del procesamiento */
+#moduleWorkspace .terminal-panel{padding:20px 22px 17px;background:linear-gradient(145deg,rgba(10,15,10,.92),rgba(7,10,8,.88));border-color:rgba(204,255,0,.17)}
+#moduleWorkspace .terminal-panel:before{background:linear-gradient(var(--lime),rgba(16,185,129,.08));opacity:.9}
+#moduleWorkspace .terminal-panel .panel-title{margin-bottom:17px}
+.terminal-led{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(204,255,0,.65);vertical-align:1px}
+#terminalState{font:8px "JetBrains Mono",monospace;color:var(--lime);letter-spacing:1px}
+.terminal-progress{padding:13px 14px 14px;border:1px solid rgba(204,255,0,.13);border-radius:12px;background:rgba(204,255,0,.025)}
+.terminal-progress-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font:8px "JetBrains Mono",monospace;color:rgba(235,235,235,.55);letter-spacing:.8px}
+#progressPercent{color:var(--lime);font-size:12px}
+.progress-track{height:5px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+#progressFill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,var(--lime));box-shadow:0 0 12px rgba(204,255,0,.42);transition:width .35s ease}
+.terminal-meta{display:flex;justify-content:space-between;gap:12px;margin:14px 2px 8px;font:7px "JetBrains Mono",monospace;color:rgba(235,235,235,.34);letter-spacing:1px}
+.terminal-meta>span:first-child{color:rgba(204,255,0,.68)}
+.terminal-meta i{display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#10b981}
+#moduleWorkspace .terminal-panel .log{min-height:155px;max-height:245px;padding:14px 15px;border-color:rgba(204,255,0,.10);background:rgba(0,0,0,.48);color:#a9b99b;font:9px/2 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#moduleWorkspace .terminal-panel .clear{margin-top:10px}
+.terminal-prompt{color:var(--lime);font-weight:700}
+@media(max-width:600px){.terminal-meta{font-size:6px}.terminal-progress{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -596,7 +616,16 @@ body:after{
  </article>
 </section>
 <section class="lower">
- <div class="panel"><div class="panel-title"><h3>REGISTRO DE ACTIVIDAD</h3><span>SEGUIMIENTO DEL PROCESO</span></div><div id="logs" class="log">Control Tower listo. Selecciona los archivos Excel para comenzar.</div><button class="btn clear" id="clearLogs">LIMPIAR REGISTRO</button></div>
+ <div class="panel terminal-panel">
+  <div class="panel-title"><h3><i class="terminal-led"></i> CONSOLA DE PROCESAMIENTO</h3><span id="terminalState">SISTEMA EN ESPERA</span></div>
+  <div class="terminal-progress">
+   <div class="terminal-progress-head"><span id="progressLabel">ESPERANDO EJECUCIÓN</span><strong id="progressPercent">0%</strong></div>
+   <div class="progress-track"><span id="progressFill"></span></div>
+  </div>
+  <div class="terminal-meta"><span><i></i> CONTROL TOWER CLI</span><span id="terminalClock">LOCAL · READY</span></div>
+  <div id="logs" class="log" role="log" aria-live="polite"><span class="terminal-prompt">CT&gt;</span> Sistema iniciado. Esperando una tarea...</div>
+  <button class="btn clear" id="clearLogs">LIMPIAR CONSOLA</button>
+ </div>
  <div class="panel privacy"><div class="privacy-icon">✓</div><div><strong>Tus archivos permanecen contigo</strong><p>Los documentos se procesan directamente en el navegador de tu computadora. No se envían a un servidor externo de Control Tower.</p></div></div>
 </section>
 </div>
