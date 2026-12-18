@@ -2,8 +2,21 @@
   const $ = id => document.getElementById(id);
   const log = (msg, type="info") => {
     const box=$("logs");
-    if(box){ box.textContent += "\n["+new Date().toLocaleTimeString("es-PE")+"] "+msg; box.scrollTop=box.scrollHeight; }
+    if(box){
+      const stamp=new Date().toLocaleTimeString("es-PE",{hour12:false});
+      box.textContent += "\n["+stamp+"] "+(type==="error"?"[ERROR] ":"[ OK ] ")+msg;
+      box.scrollTop=box.scrollHeight;
+    }
   };
+  const setProgress = (value,label,state="PROCESANDO") => {
+    const pct=Math.max(0,Math.min(100,Math.round(value)));
+    const fill=$("progressFill"), percent=$("progressPercent"), caption=$("progressLabel"), status=$("terminalState");
+    if(fill) fill.style.width=pct+"%";
+    if(percent) percent.textContent=pct+"%";
+    if(caption) caption.textContent=label.toUpperCase();
+    if(status) status.textContent=state;
+  };
+  const paintStep = () => new Promise(resolve=>requestAnimationFrame(()=>resolve()));
   const clean = v => v == null ? "" : String(v).trim();
   const normDoc = v => clean(v).replace(/\.0$/,"");
   // Identifica la fila resumen de SAP cuando las celdas de texto apuntan a una cadena compartida vacía.
@@ -530,38 +543,66 @@
   }
   async function runTTNN(){
     const btn=$("runTTNN");btn.disabled=true;btn.textContent="PROCESANDO…";
+    setProgress(2,"Iniciando proceso TTNN","EJECUTANDO");
     try{
-      log("Leyendo archivos VL06F y RECO…");
+      log("Iniciando proceso de entregas pendientes TTNN.");
+      await paintStep();
+      setProgress(12,"Leyendo archivo VL06F");
+      log("Abriendo y leyendo estructura del archivo VL06F…");
       const vl=await readExcel($("vl06fFile").files[0]);
+      setProgress(28,"Leyendo archivo RECO");
+      log("VL06F cargado: "+vl.length+" filas. Leyendo archivo RECO…");
       const reco=await readExcel($("recoFile").files[0]);
-      log("Aplicando cruce de pedidos y reglas de clasificación…");
+      setProgress(45,"Validando y cruzando pedidos");
+      log("RECO cargado: "+reco.length+" filas. Validando columnas y cruzando pedidos…");
+      await paintStep();
       const out=processTTNN(vl,reco);
+      setProgress(78,"Generando hojas del reporte");
+      log("Cruce y clasificación completados. Preparando libro Excel y sus hojas…");
+      await paintStep();
       const now=new Date(), pad=n=>String(n).padStart(2,"0");
       const stamp=now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"_"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds());
       await download(out.wb,"Reporte_Entregas_Clasificado_"+stamp+".xlsx");
+      setProgress(100,"Reporte exportado correctamente","COMPLETADO");
       $("ttnnStatus").textContent=out.rows+" filas VL06F · "+out.reco+" registros RECO considerados ("+out.recoUnique+" pedidos distintos) · "+out.valid+" líneas válidas";
-      log("TTNN completado. Se generaron 8 hojas en el orden del reporte original.");
-    }catch(e){log(e.message,"error");$("ttnnStatus").textContent=e.message;alert(e.message);}
-    finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTNN";}
+      log("Proceso TTNN finalizado. Reporte exportado con 8 hojas.");
+    }catch(e){
+      setProgress(0,"Proceso detenido por error","ERROR");
+      log(e.message,"error");$("ttnnStatus").textContent=e.message;alert(e.message);
+    }finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTNN";}
   }
   async function runTTII(){
     const btn=$("runTTII");btn.disabled=true;btn.textContent="PROCESANDO…";
+    setProgress(2,"Iniciando proceso TTII","EJECUTANDO");
     try{
-      log("Leyendo archivo de traslados internos…");
+      log("Iniciando proceso de traslados internos TTII.");
+      await paintStep();
+      setProgress(18,"Leyendo archivo de traslados");
+      log("Abriendo y leyendo estructura del archivo Excel…");
       const rows=await readExcel($("ttiiFile").files[0]);
+      setProgress(42,"Validando registros y columnas");
+      log("Archivo cargado: "+rows.length+" filas. Validando información requerida…");
+      await paintStep();
+      setProgress(65,"Agrupando rutas y toneladas");
       const out=processTTII(rows);
+      log("Registros válidos: "+out.rows+". Rutas consolidadas: "+out.routes+".");
+      setProgress(82,"Construyendo libro Excel");
+      await paintStep();
       const inputFile=$("ttiiFile").files[0];
       const baseName=inputFile.name.replace(/\.[^.]+$/,"");
       await download(out.wb,baseName+"_FINAL.xlsx");
+      setProgress(100,"Reporte exportado correctamente","COMPLETADO");
       $("ttiiStatus").textContent=out.rows+" registros procesados";
-      log("TTII completado. Se generaron Cuadro General y Datos TTII con el formato del original.");
-    }catch(e){log(e.message,"error");$("ttiiStatus").textContent=e.message;alert(e.message);}
-    finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTII";}
+      log("Proceso TTII finalizado. Se generaron Cuadro General y Datos TTII.");
+    }catch(e){
+      setProgress(0,"Proceso detenido por error","ERROR");
+      log(e.message,"error");$("ttiiStatus").textContent=e.message;alert(e.message);
+    }finally{btn.disabled=false;btn.textContent="GENERAR REPORTE TTII";}
   }
   document.addEventListener("DOMContentLoaded",()=>{
     $("runTTNN")?.addEventListener("click",runTTNN);
     $("runTTII")?.addEventListener("click",runTTII);
-    $("clearLogs")?.addEventListener("click",()=>{$("logs").textContent="Registro limpio.";});
+    $("clearLogs")?.addEventListener("click",()=>{$("logs").textContent="CT> Consola limpia. Esperando una tarea…";setProgress(0,"Esperando ejecución","SISTEMA EN ESPERA");});
     ["vl06fFile","recoFile","ttiiFile"].forEach(id=>$(id)?.addEventListener("change",e=>{
       const el=$(id+"Name");if(el)el.textContent=e.target.files[0]?.name||"Ningún archivo seleccionado";
     }));
