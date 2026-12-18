@@ -627,7 +627,7 @@ body:after{
  <div class="top-right"><div class="live"><i class="dot"></i> SISTEMA DISPONIBLE</div><div class="local">PROCESAMIENTO LOCAL · 100% PRIVADO</div></div>
 </header>
 <section class="hero">
- <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2><span>Automatizador de Reportes de Traslados</span></h2><p>Centraliza y agiliza la generación de reportes de traslados internos y nacionales a partir de tus archivos SAP.</p></div>
+ <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2><span>De archivos SAP a información lista para gestionar</span></h2><p>Carga tus archivos Excel y obtén los traslados procesados, con las toneladas pendientes organizadas por origen y destino para facilitar su revisión y programación.</p></div>
  <aside class="hero-side"><svg class="route" viewBox="0 0 104 70" aria-hidden="true"><path d="M8 54 L31 38 L48 45 L73 18 L96 27 M31 38 L35 12 L62 8 M48 45 L66 61 L92 51"/><circle cx="8" cy="54" r="3"/><circle cx="31" cy="38" r="3"/><circle cx="48" cy="45" r="3"/><circle cx="73" cy="18" r="3"/><circle cx="96" cy="27" r="3"/><circle cx="35" cy="12" r="2.5"/><circle cx="62" cy="8" r="2.5"/><circle cx="66" cy="61" r="2.5"/><circle cx="92" cy="51" r="2.5"/></svg><small>PLATAFORMA</small><strong>Excel Processing Suite</strong><span>● Ejecución en tu navegador</span></aside>
 </section>
 <div id="modulePicker">
@@ -638,7 +638,7 @@ body:after{
    <span class="pick-icon">↗</span><span class="pick-code">MÓDULO 01 · TTII</span><strong>Traslados internos</strong><span class="pick-desc">Organiza movimientos internos y consolida la información por Centro y Destino.</span><span class="pick-meta"><span>1 ARCHIVO EXCEL</span><span>CUADRO GENERAL</span></span><span class="pick-action">ABRIR MÓDULO</span></button>
   <button class="pick-card" type="button" data-open-module="ttnn">
    <span class="pick-visual" aria-hidden="true"><svg viewBox="0 0 180 130"><defs><linearGradient id="ttnnGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5bd7ce" stop-opacity=".3"/><stop offset="1" stop-color="#49a8ff" stop-opacity=".04"/></linearGradient></defs><circle cx="92" cy="63" r="48" fill="url(#ttnnGlow)" stroke="currentColor" stroke-opacity=".25"/><g class="glow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M43 46h38l17 18h39M43 84h38l17-18h39"/><path d="m70 38 10 8-10 8M70 76l10 8-10 8M126 56l11 8-11 8"/></g><g fill="currentColor"><circle cx="43" cy="46" r="5"/><circle cx="43" cy="84" r="5"/><circle cx="137" cy="64" r="5"/><circle cx="98" cy="64" r="4"/></g></svg></span>
-   <span class="pick-icon">⇄</span><span class="pick-code">MÓDULO 02 · TTNN</span><strong>Entregas pendientes</strong><span class="pick-desc">Concilia VL06F y RECO, cruza pedidos y clasifica pendientes según reglas operativas.</span><span class="pick-meta"><span>2 ARCHIVOS EXCEL</span><span>CRUCE VL06F + RECO</span></span><span class="pick-action">ABRIR MÓDULO</span></button>
+   <span class="pick-icon">⇄</span><span class="pick-code">MÓDULO 02 · TTNN</span><strong>Entregas pendientes</strong><span class="pick-desc">Carga VL06F y RECO para identificar las toneladas pendientes y visualizarlas organizadas por origen y destino.</span><span class="pick-meta"><span>2 ARCHIVOS EXCEL</span><span>CRUCE VL06F + RECO</span></span><span class="pick-action">ABRIR MÓDULO</span></button>
  </section>
 </div>
 <div id="moduleWorkspace" class="module-workspace" hidden>
@@ -653,7 +653,7 @@ body:after{
  </article>
  <article class="module" id="ttnnModuleCard">
   <div class="module-head"><div class="module-icon">⇄</div><span class="module-badge">02 / DOS ARCHIVOS</span></div>
-  <span class="tag">ENTREGAS PENDIENTES · TTNN</span><h3>Reporte de Entregas Pendientes</h3><p>Concilia la información VL06F y RECO, cruza pedidos y aplica las reglas de clasificación operativa.</p>
+  <span class="tag">ENTREGAS PENDIENTES · TTNN</span><h3>Reporte de Entregas Pendientes</h3><p>Procesa los archivos VL06F y RECO, cruza las entregas y obtiene las toneladas pendientes agrupadas por origen y destino.</p>
   <div class="filebox"><label for="vl06fFile">01 · ARCHIVO VL06F</label><input id="vl06fFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="vl06fFileName">Ningún archivo seleccionado</span></div>
   <div class="filebox"><label for="recoFile">02 · ARCHIVO RECO</label><input id="recoFile" type="file" accept=".xlsx,.xls,.xlsm"><span class="filename" id="recoFileName">Ningún archivo seleccionado</span></div>
   <button class="btn" id="runTTNN">GENERAR REPORTE TTNN</button><div class="status" id="ttnnStatus"></div>
