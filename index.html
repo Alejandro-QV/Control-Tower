@@ -23,7 +23,7 @@ body{position:relative;isolation:isolate;margin:0;min-height:100vh;color:var(--t
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(115,166,214,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(115,166,214,.075) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
 body:after{content:none}
 button,input{font:inherit}
-.network-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1;mix-blend-mode:screen;filter:drop-shadow(0 0 10px rgba(36,190,255,.38))}
+.network-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none;opacity:1;mix-blend-mode:screen;filter:brightness(1.85) saturate(1.65) drop-shadow(0 0 22px rgba(36,190,255,.7))}
 .shell{position:relative;z-index:1}
 @media(max-width:700px){.network-bg{opacity:1;filter:drop-shadow(0 0 8px rgba(36,190,255,.3))}}
 @media(prefers-reduced-motion:reduce){.network-bg{opacity:.68}}
@@ -688,19 +688,19 @@ body:after{
  const pointer={x:-1000,y:-1000,active:false};
  const rand=(a,b)=>a+Math.random()*(b-a);
  function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  dpr=Math.min(window.devicePixelRatio||1,1.25);
   width=window.innerWidth;height=window.innerHeight;
   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   canvas.style.width=width+"px";canvas.style.height=height+"px";
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.max(48,Math.min(mobile()?72:150,Math.round(width*height/(mobile()?13500:10500))));
-  nodes=Array.from({length:count},(_,i)=>({x:rand(0,width),y:rand(0,height),vx:rand(-.19,.19),vy:rand(-.16,.16),r:rand(1.6,3.1),phase:rand(0,Math.PI*2),pulse:rand(0,Math.PI*2)}));
+  const count=Math.max(70,Math.min(mobile()?105:205,Math.round(width*height/(mobile()?9500:7600))));
+  nodes=Array.from({length:count},(_,i)=>({x:rand(0,width),y:rand(0,height),vx:rand(-.19,.19),vy:rand(-.16,.16),r:rand(2.2,4.1),phase:rand(0,Math.PI*2),pulse:rand(0,Math.PI*2)}));
  }
  function draw(time){
   if(document.hidden){raf=0;return}
   const dt=Math.min((time-last||16)/16.67,2);last=time;
   ctx.clearRect(0,0,width,height);
-  const reach=mobile()?178:238;
+  const reach=mobile()?220:285;
   for(let i=0;i<nodes.length;i++){
    const a=nodes[i];
    if(!reduced){
@@ -716,21 +716,21 @@ body:after{
    for(let j=i+1;j<nodes.length;j++){
     const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
     if(d<reach){
-     const alpha=(1-d/reach)*.82;
+     const alpha=(1-d/reach)*.96;
      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-     ctx.strokeStyle="rgba(75,195,255,"+alpha+")";ctx.lineWidth=1.25;ctx.stroke();
+     ctx.strokeStyle="rgba(35,165,255,"+(alpha*.34)+")";ctx.lineWidth=4.2;ctx.shadowColor="#16aaff";ctx.shadowBlur=12;ctx.stroke();\n     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle="rgba(135,225,255,"+alpha+")";ctx.lineWidth=1.65;ctx.shadowBlur=0;ctx.stroke();
      // Pequeño impulso que recorre algunas conexiones.
      const phase=((time*.00012+a.phase*.09+j*.137)%1);
      if((i+j)%5===0&&phase<1){
       const px=a.x+dx*phase,py=a.y+dy*phase;
-      ctx.beginPath();ctx.arc(px,py,2.1,0,Math.PI*2);
+      ctx.beginPath();ctx.arc(px,py,3.1,0,Math.PI*2);
       ctx.fillStyle="rgba(205,255,248,"+Math.min(1,alpha*4.5)+")";ctx.fill();
      }
     }
    }
    const radius=a.r*(.85+glow*.3);
    ctx.beginPath();ctx.arc(a.x,a.y,radius,0,Math.PI*2);
-   ctx.fillStyle="rgba(170,245,255,"+(.9+glow*.1)+")";ctx.shadowColor="#16baff";ctx.shadowBlur=18+glow*15;ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle="rgba(225,252,255,1)";ctx.shadowColor="#00aaff";ctx.shadowBlur=28+glow*22;ctx.fill();ctx.shadowBlur=0;\n   ctx.beginPath();ctx.arc(a.x,a.y,radius*2.5,0,Math.PI*2);ctx.fillStyle="rgba(30,175,255,"+(.2+glow*.16)+")";ctx.fill();
   }
   raf=requestAnimationFrame(draw);
  }
