@@ -28,7 +28,7 @@ button,input{font:inherit}
 @keyframes networkFlow{to{stroke-dashoffset:-280}}
 @media(max-width:700px){.network-bg{opacity:.2}}
 @media(prefers-reduced-motion:reduce){.network-lines{animation:none}}
-.shell{width:min(1240px,100%);margin:auto;padding:30px 34px 26px}
+.shell{width:100%;max-width:1920px;min-height:100vh;margin:0 auto;padding:clamp(22px,2.4vw,42px) clamp(22px,3vw,56px) 24px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;
@@ -79,22 +79,22 @@ button,input{font:inherit}
 .back-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line2);border-radius:9px;background:rgba(14,26,43,.8);color:#c5d8ed;font-size:10px;font-weight:850;letter-spacing:.5px;cursor:pointer}
 .back-btn:hover{border-color:rgba(86,178,255,.55);background:rgba(28,57,86,.8)}
 .workspace-title{color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:800}
-/* Vista de trabajo: contenido centrado al abrir cada módulo */
-#moduleWorkspace{width:100%;display:flex;flex-direction:column;align-items:center}
-#moduleWorkspace .workspace-head{width:min(100%,820px);justify-content:center;position:relative;min-height:42px}
-#moduleWorkspace .back-btn{position:absolute;left:0}
-#moduleWorkspace .workspace-title{text-align:center}
-#moduleWorkspace>.section-head{width:min(100%,820px);justify-content:center;text-align:center}
-#moduleWorkspace>.grid{width:100%;grid-template-columns:minmax(0,760px);justify-content:center}
-#moduleWorkspace .module{width:100%;text-align:center}
-#moduleWorkspace .module-head{justify-content:center;position:relative;min-height:44px}
-#moduleWorkspace .module-badge{position:absolute;right:0}
-#moduleWorkspace .module .tag{text-align:center}
-#moduleWorkspace .module>p{max-width:570px;margin:0 auto;min-height:0}
+/* Vista de trabajo expandida: utiliza el ancho disponible de la pantalla */
+#moduleWorkspace{width:100%;display:flex;flex-direction:column;align-items:stretch;flex:1}
+#moduleWorkspace .workspace-head{width:100%;justify-content:space-between;position:relative;min-height:46px}
+#moduleWorkspace .back-btn{position:static}
+#moduleWorkspace .workspace-title{text-align:right}
+#moduleWorkspace>.section-head{width:100%;justify-content:space-between;text-align:left;margin-top:18px}
+#moduleWorkspace>.grid{width:100%;grid-template-columns:minmax(0,1fr);justify-content:stretch}
+#moduleWorkspace .module{width:100%;text-align:left;padding:clamp(22px,2.2vw,34px)}
+#moduleWorkspace .module-head{justify-content:space-between;position:relative;min-height:44px}
+#moduleWorkspace .module-badge{position:static}
+#moduleWorkspace .module .tag{text-align:left}
+#moduleWorkspace .module>p{max-width:900px;margin:0;min-height:0}
 #moduleWorkspace .filebox{text-align:left;width:100%}
-#moduleWorkspace .btn{max-width:100%}
-#moduleWorkspace .status{text-align:center}
-#moduleWorkspace>.lower{width:min(100%,760px);grid-template-columns:minmax(0,1fr);margin-left:auto;margin-right:auto}
+#moduleWorkspace .btn{max-width:420px}
+#moduleWorkspace .status{text-align:left}
+#moduleWorkspace>.lower{width:100%;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);margin:22px 0 0}
 #moduleWorkspace .panel{text-align:left}
 @media(max-width:600px){
  #moduleWorkspace .workspace-head{padding-top:48px;flex-direction:column}
@@ -149,8 +149,8 @@ button,input{font:inherit}
 .panel:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:2px;background:linear-gradient(var(--cyan),transparent);opacity:.55}
 .log{background-image:linear-gradient(rgba(116,169,220,.035) 1px,transparent 1px);background-size:100% 24px}
 .footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#71869f;font-size:9px;letter-spacing:1.2px}
-@media(max-width:800px){.shell{padding:22px 18px}.hero{align-items:flex-start;flex-direction:column}.hero-side{width:100%}.grid,.module-picker{gap:13px}.module{padding:19px}.lower{grid-template-columns:1fr}}
-@media(max-width:600px){.shell{padding:17px 13px}.top{align-items:flex-start;flex-direction:column;padding-bottom:18px}.top-right{flex-wrap:wrap}.hero{padding:27px 0 20px}.hero h2{font-size:29px}.grid,.module-picker{grid-template-columns:1fr}.pick-card{min-height:195px}.module>p{min-height:0}.footer{flex-direction:column;gap:6px}}
+@media(max-width:900px){.shell{padding:22px 18px}.hero{align-items:flex-start;flex-direction:column}.hero-side{width:100%}.grid,.module-picker{gap:13px}.module{padding:19px}.lower{grid-template-columns:1fr}#moduleWorkspace>.lower{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:17px 13px}.top{align-items:flex-start;flex-direction:column;padding-bottom:18px}.top-right{flex-wrap:wrap}.hero{padding:27px 0 20px}.hero h2{font-size:29px}.grid,.module-picker{grid-template-columns:1fr}.pick-card{min-height:195px}.module>p{min-height:0}.footer{flex-direction:column;gap:6px}#moduleWorkspace .workspace-head{padding-top:0;flex-direction:row;align-items:center}#moduleWorkspace .workspace-title{font-size:9px}#moduleWorkspace .btn{max-width:100%}}
 @keyframes beacon{0%,100%{opacity:.65;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
 .dot{animation:beacon 2.8s ease-in-out infinite}
 @keyframes routeGlow{0%,100%{opacity:.58}50%{opacity:1}}
