@@ -202,6 +202,100 @@ button,input{font:inherit}
  .pick-card strong{font-size:21px;max-width:72%}
 }
 
+
+/* Rediseño: composición abierta, sin tarjetas repetidas */
+body{background:radial-gradient(ellipse at 8% 5%,rgba(35,112,181,.16),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(35,170,160,.07),transparent 30%),#08111f}
+body:before{opacity:.12;background-size:72px 72px}
+.shell{padding-left:clamp(24px,5.2vw,100px);padding-right:clamp(24px,5.2vw,100px)}
+.top{border-bottom:1px solid rgba(148,173,205,.12)}
+.hero{min-height:260px;padding:52px 0 42px}
+.hero h2{font-size:clamp(34px,5vw,58px);max-width:920px;letter-spacing:-2px}
+.hero p{max-width:650px;font-size:14px}
+.hero-side{min-width:280px;min-height:130px;padding:17px 0 17px 22px;border:0;border-left:1px solid rgba(86,212,223,.35);border-radius:0;background:transparent;box-shadow:none}
+.hero-side:after{display:none}
+.hero-side .route{right:0;top:10px;opacity:.45}
+.visual-flow{position:relative;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 48px;padding:17px 0;border:0;border-top:1px solid rgba(148,173,205,.16);border-bottom:1px solid rgba(148,173,205,.16);border-radius:0;background:transparent;box-shadow:none}
+.flow-step{padding:8px 18px 8px 0}
+.flow-step:not(:last-child):after{right:18px;width:26px}
+.flow-symbol{flex-basis:34px;width:34px;height:34px;border:0;border-radius:0;background:transparent;color:#65c8ec}
+.flow-symbol svg{width:23px;height:23px}
+.flow-step b{font-size:9px;letter-spacing:1.1px}
+.section-head{margin:0 0 18px}
+.section-head h3{font-size:10px;letter-spacing:2px;color:#8eb6d7}
+.section-head span{font-size:10px}
+.module-picker{gap:0;margin-top:0;border-top:1px solid rgba(148,173,205,.15);border-bottom:1px solid rgba(148,173,205,.15)}
+.pick-card{min-height:300px;padding:34px 36px 30px 0;border:0;border-radius:0;overflow:hidden;background:transparent;box-shadow:none;transition:background .2s,padding .2s}
+.pick-card+ .pick-card{padding-left:38px;border-left:1px solid rgba(148,173,205,.15)}
+.pick-card:before,.pick-card:after{display:none}
+.pick-card:hover{transform:none;border-color:transparent;background:linear-gradient(100deg,rgba(36,103,155,.08),transparent 78%);box-shadow:none}
+.pick-card+ .pick-card:hover{background:linear-gradient(100deg,transparent,rgba(36,150,148,.08))}
+.pick-icon{width:38px;height:38px;border:0;border-radius:0;background:transparent;font-size:25px;color:#79caff}
+.pick-code{margin-top:27px;font-size:9px;letter-spacing:2px}
+.pick-card strong{display:block;max-width:65%;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.7px}
+.pick-card .pick-desc{max-width:430px;font-size:13px;line-height:1.8}
+.pick-visual{right:24px;top:36px;width:165px;height:130px;opacity:.65}
+.pick-meta{gap:15px;margin-top:20px}
+.pick-meta span{padding:0;border:0;border-radius:0;background:transparent;color:#7897b5;font-size:9px;letter-spacing:.7px}
+.pick-meta span+span:before{content:"/";margin-right:15px;color:#41627f}
+.pick-action{padding-top:24px;color:#8ed8f5}
+.pick-action:after{transition:transform .2s}
+.pick-card:hover .pick-action:after{transform:translateX(5px)}
+#moduleWorkspace{padding-top:6px}
+#moduleWorkspace>.section-head{border-bottom:1px solid rgba(148,173,205,.14);padding-bottom:14px}
+#moduleWorkspace>.grid{border-bottom:1px solid rgba(148,173,205,.14)}
+#moduleWorkspace .module{padding:28px 0 34px;border:0;border-radius:0;background:transparent;box-shadow:none}
+#moduleWorkspace .module:before,#moduleWorkspace .module:after{display:none}
+#moduleWorkspace .module:hover{transform:none;border-color:transparent}
+#moduleWorkspace .module-head{justify-content:flex-start;align-items:center}
+#moduleWorkspace .module-icon{width:36px;height:36px;border:0;border-radius:0;background:transparent;font-size:24px}
+#moduleWorkspace .module-badge{margin-left:auto;border:0;border-radius:0;background:transparent;color:#7897b5}
+#moduleWorkspace .tag{margin-top:20px}
+#moduleWorkspace .module h3{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.8px}
+#moduleWorkspace .module>p{max-width:700px;line-height:1.8}
+#moduleWorkspace .filebox{position:relative;margin:20px 0 0;padding:13px 0;border:0;border-bottom:1px solid rgba(148,173,205,.22);border-radius:0;background:transparent}
+#moduleWorkspace .filebox:focus-within,#moduleWorkspace .filebox:hover{border-color:rgba(86,178,255,.65);background:transparent}
+#moduleWorkspace .filebox label{color:#8fb4d4;font-size:9px;letter-spacing:1.4px}
+#moduleWorkspace .filebox label:before{width:5px;height:5px;border-radius:50%}
+#moduleWorkspace .filebox input{color:#a9bdd5}
+#moduleWorkspace .filebox input::file-selector-button{border:1px solid rgba(97,164,220,.22);background:rgba(30,69,103,.42);border-radius:5px}
+#moduleWorkspace .btn{width:auto;min-width:260px;margin-top:22px;padding:14px 20px;border-radius:6px}
+#moduleWorkspace .status{min-height:17px}
+#moduleWorkspace>.lower{gap:42px;margin-top:30px}
+#moduleWorkspace .panel{padding:10px 0 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#moduleWorkspace .panel:before{display:none}
+#moduleWorkspace .panel-title{padding-bottom:12px;border-bottom:1px solid rgba(148,173,205,.14)}
+#moduleWorkspace .log{border:0;border-left:2px solid rgba(86,212,223,.25);border-radius:0;background:rgba(5,16,29,.32);padding:12px 16px}
+#moduleWorkspace .privacy{padding-top:12px}
+#moduleWorkspace .privacy-icon{border-radius:50%;background:rgba(53,201,149,.1)}
+#moduleWorkspace .clear{border-radius:5px}
+.workspace-head{margin-bottom:20px}
+.back-btn{border:0;border-radius:0;background:transparent;padding-left:0;color:#91c9ec}
+.back-btn:hover{border:0;background:transparent;color:#d8f1ff}
+.footer{margin-top:34px}
+@media(max-width:900px){
+ .shell{padding-left:24px;padding-right:24px}
+ .hero{gap:24px}
+ .hero-side{width:100%;min-height:90px}
+ .pick-card{padding-right:20px}
+ .pick-card+.pick-card{padding-left:24px}
+ .pick-visual{width:125px;height:100px}
+}
+@media(max-width:600px){
+ .shell{padding-left:17px;padding-right:17px}
+ .hero{padding:30px 0 25px}
+ .hero h2{font-size:34px;letter-spacing:-1.2px}
+ .hero-side{padding-left:14px}
+ .visual-flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;margin-bottom:34px}
+ .flow-step{padding:6px 4px}
+ .module-picker{grid-template-columns:1fr}
+ .pick-card{min-height:250px;padding:25px 8px 25px 0}
+ .pick-card+.pick-card{padding:25px 8px 25px 0;border-left:0;border-top:1px solid rgba(148,173,205,.15)}
+ .pick-visual{width:115px;height:90px;right:5px;top:20px}
+ .pick-card strong{max-width:72%;font-size:25px}
+ #moduleWorkspace>.lower{grid-template-columns:1fr;gap:22px}
+ #moduleWorkspace .btn{width:100%;min-width:0}
+}
+
 </style>
 </head>
 <body>
