@@ -583,25 +583,39 @@ body:after{
 #moduleWorkspace .module .btn{width:100%;max-width:none}
 
 
-/* Fondo aplicado al contenedor completo del módulo, no solo a la franja superior */
+/* Fondo principal restaurado en la tarjeta que contiene todo el formulario */
 #moduleWorkspace>.grid{
-  padding:clamp(24px,3vw,42px)!important;
-  border:1px solid rgba(89,169,226,.32)!important;
-  border-radius:26px!important;
-  background:linear-gradient(145deg,rgba(20,39,63,.99) 0%,rgba(13,26,44,.99) 58%,rgba(9,20,34,.99) 100%)!important;
-  box-shadow:0 22px 55px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045)!important;
-}
-#moduleWorkspace>.grid>.module.active{
-  background:transparent!important;
+  padding:0!important;
   border:0!important;
   border-radius:0!important;
+  background:transparent!important;
   box-shadow:none!important;
-  padding:0!important;
 }
-#moduleWorkspace>.grid>.module.active:before,
-#moduleWorkspace>.grid>.module.active:after{display:none!important}
+#moduleWorkspace>.grid>.module.active{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:clamp(26px,3vw,44px)!important;
+  border:1px solid rgba(89,169,226,.38)!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#142b46 0%,#10243b 52%,#0b1b2e 100%)!important;
+  box-shadow:0 24px 58px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06)!important;
+}
+#moduleWorkspace>.grid>.module.active:before{
+  display:block!important;
+  left:26px!important;
+  right:26px!important;
+  height:2px!important;
+  background:linear-gradient(90deg,#ccff00,rgba(204,255,0,.08))!important;
+}
+#moduleWorkspace>.grid>.module.active:after{
+  display:block!important;
+  border-color:rgba(86,212,223,.16)!important;
+  box-shadow:0 0 0 17px rgba(86,212,223,.025),0 0 0 35px rgba(86,212,223,.018)!important;
+}
 @media(max-width:600px){
-  #moduleWorkspace>.grid{padding:20px 16px!important;border-radius:20px!important}
+  #moduleWorkspace>.grid>.module.active{padding:22px 17px!important;border-radius:20px!important}
 }
 
 </style>
