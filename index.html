@@ -45,6 +45,11 @@ button,input{font:inherit}
 .hero-copy{max-width:720px}
 .kicker{display:flex;align-items:center;gap:9px;color:#72c5ff;font-size:10px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
 .kicker:before{content:"";width:22px;height:2px;background:var(--cyan);border-radius:2px}
+.hero-serpentine{width:min(100%,390px);height:24px;margin:0 0 13px;overflow:hidden;opacity:.95}
+.hero-serpentine svg{display:block;width:100%;height:100%;overflow:visible}
+.serpentine-track{fill:none;stroke:#ccff00;stroke-width:2;stroke-linecap:round;stroke-dasharray:9 8;filter:drop-shadow(0 0 4px rgba(204,255,0,.65));animation:serpentineFlow 3.2s linear infinite}
+@keyframes serpentineFlow{to{stroke-dashoffset:-136}}
+@media(prefers-reduced-motion:reduce){.serpentine-track{animation:none;stroke-dasharray:none}}
 .hero h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.2px;line-height:1.13;margin:12px 0 10px;font-weight:820}
 .hero h2 span{color:#70bdff}
 .hero p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
@@ -640,7 +645,7 @@ body:after{
  <div class="top-right"><div class="live"><i class="dot"></i> SISTEMA DISPONIBLE</div><div class="local">PROCESAMIENTO LOCAL · 100% PRIVADO</div></div>
 </header>
 <section class="hero">
- <div class="hero-copy"><div class="kicker">CENTRO DE OPERACIONES</div><h2><span>Generador Reporte TTNN &amp; TTII</span></h2><div class="hero-process" aria-label="Flujo del proceso">
+ <div class="hero-copy"><div class="hero-serpentine" aria-hidden="true"><svg viewBox="0 0 420 28" preserveAspectRatio="none"><path class="serpentine-track" d="M2 14 C22 14 22 3 42 3 S62 25 82 25 S102 3 122 3 S142 25 162 25 S182 3 202 3 S222 25 242 25 S262 3 282 3 S302 25 322 25 S342 3 362 3 S382 14 418 14"/></svg></div><h2><span>Generador Reporte TTNN &amp; TTII</span></h2><div class="hero-process" aria-label="Flujo del proceso">
   <div class="process-flow">
    <div class="process-step"><span class="process-index">01</span><strong>CARGA</strong><small>Archivos Excel</small></div>
    <span class="process-arrow" aria-hidden="true">→</span>
